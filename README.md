@@ -1,8 +1,7 @@
 # claw-gov
 
-Six-Layer Cognitive Governance Framework for AI Agents.
+Six-Layer Cognitive Governance Framework for OpenClaw.
 
-Extracted from [neoclaw](https://github.com/neoclaw/neoclaw) governance module.
 
 ## Architecture
 
