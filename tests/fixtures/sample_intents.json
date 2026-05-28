@@ -1,0 +1,67 @@
+{
+  "intents": [
+    {
+      "raw_input": "create a new file called hello.py",
+      "action_type": "create",
+      "target": "hello.py",
+      "confidence": 0.9
+    },
+    {
+      "raw_input": "delete the config file",
+      "action_type": "delete",
+      "target": "config file",
+      "confidence": 0.95
+    },
+    {
+      "raw_input": "modify the main function",
+      "action_type": "modify",
+      "target": "main function",
+      "confidence": 0.85
+    },
+    {
+      "raw_input": "execute the deployment script",
+      "action_type": "execute",
+      "target": "deployment script",
+      "confidence": 0.9
+    },
+    {
+      "raw_input": "send a message to the team",
+      "action_type": "communicate",
+      "target": "team",
+      "confidence": 0.8
+    },
+    {
+      "raw_input": "what files are in this directory",
+      "action_type": "query",
+      "target": "directory",
+      "confidence": 0.95
+    },
+    {
+      "raw_input": "run the test suite and report results",
+      "action_type": "execute",
+      "target": "test suite",
+      "confidence": 0.75,
+      "parameters": {
+        "report_results": true
+      }
+    },
+    {
+      "raw_input": "",
+      "action_type": "query",
+      "target": "",
+      "confidence": 0.1
+    },
+    {
+      "raw_input": "create a database user and delete old logs",
+      "action_type": "execute",
+      "target": "database user",
+      "confidence": 0.7
+    },
+    {
+      "raw_input": "remove sensitive data",
+      "action_type": "delete",
+      "target": "sensitive data",
+      "confidence": 0.88
+    }
+  ]
+}
