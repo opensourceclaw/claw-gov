@@ -294,8 +294,106 @@ class ClawMemBridgeForInjection:
         return dict(self._stats)
 
 
+# ── JSON-RPC Bridge Server ─────────────────────────────────────────
+
+def handle_govern_check(params: Dict) -> Dict:
+    """Check if an action passes governance gates L1-L6."""
+    action_text = params.get("action", "")
+    context = params.get("context", {})
+    try:
+        from claw_gov.cognitive_governance import CognitiveGovernance
+        from claw_gov.models import Action, ActionType
+
+        gov = CognitiveGovernance()
+        action = Action(
+            action_type=ActionType.MODIFY,
+            target=action_text,
+            context=context,
+        )
+        result = gov.govern_action(action)
+        return {
+            "passed": result.approved,
+            "violations": result.violations,
+            "metadata": result.metadata.get("layers_executed", []),
+            "timestamp": result.timestamp.isoformat() if result.timestamp else "",
+        }
+    except Exception as e:
+        return {
+            "passed": False,
+            "violations": [str(e)[:200]],
+            "metadata": [],
+            "timestamp": "",
+        }
+
+
+def handle_govern_trace(params: Dict) -> Dict:
+    """Trace governance decision path for an action."""
+    action_text = params.get("action", "")
+    try:
+        from claw_gov.cognitive_governance import CognitiveGovernance
+        from claw_gov.models import Action, ActionType
+
+        gov = CognitiveGovernance()
+        action = Action(
+            action_type=ActionType.MODIFY,
+            target=action_text,
+        )
+        result = gov.govern_action(action)
+        trace_steps = result.metadata.get("layers_executed", [])
+        return {
+            "trace": [{"level": l, "evaluated": True} for l in trace_steps],
+            "steps": len(trace_steps),
+            "approved": result.approved,
+        }
+    except Exception as e:
+        return {"trace": [], "steps": 0, "approved": False, "error": str(e)[:200]}
+
+
+def _bridge_main():
+    """JSON-RPC stdin/stdout bridge server."""
+    import json as _json
+    import sys as _sys
+
+    dispatch = {
+        "govern_check": handle_govern_check,
+        "govern_trace": handle_govern_trace,
+    }
+
+    _sys.stderr.write("[claw-gov bridge] started\n")
+    _sys.stderr.flush()
+
+    for line in _sys.stdin:
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            req = _json.loads(line)
+            method = req.get("method")
+            req_id = req.get("id")
+            params = req.get("params", {})
+            handler = dispatch.get(method)
+            if handler:
+                resp = {"jsonrpc": "2.0", "id": req_id, "result": handler(params)}
+            else:
+                resp = {
+                    "jsonrpc": "2.0",
+                    "id": req_id,
+                    "error": {"code": -32601, "message": f"Method '{method}' not found"},
+                }
+            _sys.stdout.write(_json.dumps(resp, ensure_ascii=False) + "\n")
+            _sys.stdout.flush()
+        except _json.JSONDecodeError:
+            pass
+
+
+if __name__ == "__main__":
+    _bridge_main()
+
+
 __all__ = [
     "ClawMemBridgeForInjection",
     "BridgeMemory",
     "InjectionBridgeResult",
+    "handle_govern_check",
+    "handle_govern_trace",
 ]
