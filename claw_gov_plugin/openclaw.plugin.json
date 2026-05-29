@@ -1,0 +1,37 @@
+{
+  "id": "claw-gov",
+  "name": "Claw Governance Pipeline",
+  "description": "L1-L6 governance pipeline for AI agent safety — intent alignment, value constraints, security boundary, learning governance, self-reflection, ethical compliance",
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "pythonPath": {
+        "type": "string",
+        "description": "Python executable path (default: python3)"
+      },
+      "bridgePath": {
+        "type": "string",
+        "description": "Bridge module path (default: -m claw_gov.bridge)"
+      },
+      "workspaceDir": {
+        "type": "string",
+        "description": "Workspace directory (default: OpenClaw workspace)"
+      },
+      "governanceLevels": {
+        "type": "string",
+        "description": "Governance levels to enable (default: L1-L6)"
+      },
+      "debug": {
+        "type": "boolean",
+        "description": "Enable debug logging (default: false)"
+      }
+    },
+    "additionalProperties": false
+  },
+  "contracts": {
+    "tools": [
+      "govern_check",
+      "govern_trace"
+    ]
+  }
+}
