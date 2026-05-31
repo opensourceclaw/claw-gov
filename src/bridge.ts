@@ -1,0 +1,33 @@
+// claw-gov v5.0.0 — ClawMem Bridge
+import { governAction } from "./cognitive_governance";
+import { createAction } from "./models";
+import type { ActionType } from "./models";
+
+export function governCheck(action: string,
+  context: Record<string, unknown> = {}): Record<string, unknown> {
+  try {
+    const result = governAction(createAction(action, "modify", context));
+    return {
+      passed: result.approved,
+      violations: result.violations,
+      layers: result.metadata.layers_executed,
+      timestamp: result.timestamp,
+    };
+  } catch (e: unknown) {
+    return { passed: false, violations: [String(e)], layers: [], timestamp: "" };
+  }
+}
+
+export function governTrace(action: string): Record<string, unknown> {
+  try {
+    const result = governAction(createAction(action, "modify"));
+    return {
+      trace: (result.metadata.layers_executed as string[]).map((l: string) =>
+        ({ level: l, evaluated: true })),
+      steps: (result.metadata.layers_executed as unknown[]).length,
+      approved: result.approved,
+    };
+  } catch (e: unknown) {
+    return { trace: [], steps: 0, approved: false, error: String(e) };
+  }
+}
