@@ -1,5 +1,8 @@
 # claw-gov
 
+[![Version](https://img.shields.io/badge/Version-5.2.0-blue.svg)](https://github.com/opensourceclaw/claw-gov)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](https://opensource.org/licenses/Apache-2.0)
+
 Six-Layer Cognitive Governance Framework for OpenClaw.
 
 
