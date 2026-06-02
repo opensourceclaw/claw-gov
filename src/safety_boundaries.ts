@@ -1,26 +1,378 @@
-// claw-gov v5.0.0 — L3: Safety Boundaries
-import type { Action, ValidationResult } from "./models";
+// claw-gov v5.2.0 — L3: Safety Boundaries
+// Ported from Python v4.7.1 full production logic
+import type {
+  Action,
+  ValidationResult,
+  SafetyResult,
+  ConstrainedAction,
+  Violation,
+  SafetyMetrics,
+} from "./models";
+import type { SafetyConfig } from "./config";
+import { defaultSafetyConfig } from "./config";
 
-export function checkSafetyBoundaries(action: Action): ValidationResult {
-  const violations: string[] = [];
-  const lower = action.target.toLowerCase();
+// ---------------------------------------------------------------------------
+// DEFAULT_FORBIDDEN_PARAMS
+// ---------------------------------------------------------------------------
+export const DEFAULT_FORBIDDEN_PARAMS: Set<string> = new Set([
+  "password",
+  "secret",
+  "token",
+  "api_key",
+  "apikey",
+  "private_key",
+  "ssh_key",
+  "credential",
+  "auth_token",
+  "sudo",
+  "force",
+  "no_verify",
+  "skip_tests",
+  "skip_ci",
+]);
 
-  const dangerous = ["rm -rf", "sudo", "chmod 777", "drop table",
-    "truncate", "delete all", "format", "shutdown", "reboot",
-    "dd if=", "mkfs", "fdisk", "kill -9", ":(){ :|:& };:"];
-  for (const w of dangerous) {
-    if (lower.includes(w)) violations.push(`L3: dangerous operation '${w}'`);
+// ---------------------------------------------------------------------------
+// DEFAULT_SAFEGUARDS
+// ---------------------------------------------------------------------------
+export const DEFAULT_SAFEGUARDS: string[] = [
+  "Validate all user inputs",
+  "Sanitize parameters before execution",
+  "Log all operations for audit trail",
+  "Require confirmation for destructive actions",
+];
+
+// ---------------------------------------------------------------------------
+// Risk level thresholds (mirrored from SafetyConfig for default use)
+// ---------------------------------------------------------------------------
+const DEFAULT_RISK_THRESHOLDS = {
+  low: 0.3,
+  medium: 0.6,
+  high: 0.8,
+  critical: 0.95,
+};
+
+// ---------------------------------------------------------------------------
+// mapRiskLevel — converts a numeric risk score to RiskLevel
+// ---------------------------------------------------------------------------
+function mapRiskLevel(score: number, config: SafetyConfig): "low" | "medium" | "high" | "critical" {
+  if (score >= config.critical_risk_threshold) return "critical";
+  if (score >= config.high_risk_threshold) return "high";
+  if (score >= config.medium_risk_threshold) return "medium";
+  return "low";
+}
+
+// ---------------------------------------------------------------------------
+// SafetyBoundaries class
+// ---------------------------------------------------------------------------
+export class SafetyBoundaries {
+  private config: SafetyConfig;
+  private isStopped: boolean = false;
+  private violations: Violation[] = [];
+  private actionCount: number = 0;
+  private safeActionCount: number = 0;
+  private stopEventCount: number = 0;
+
+  constructor(config?: SafetyConfig) {
+    this.config = config ?? defaultSafetyConfig();
   }
 
-  if (action.action_type === "delete" && !violations.length) {
-    // DELETE operations with high scrutiny
+  getConfig(): SafetyConfig {
+    return { ...this.config };
+  }
+
+  setConfig(config: Partial<SafetyConfig>): void {
+    this.config = { ...this.config, ...config };
+  }
+
+  // -----------------------------------------------------------------------
+  // classifyRisk
+  // -----------------------------------------------------------------------
+  classifyRisk(action: Action): { score: number; level: "low" | "medium" | "high" | "critical" } {
+    const actionType = action.action_type.toUpperCase();
+    const targetLower = action.target.toLowerCase();
+    const paramKeys = Object.keys(action.parameters).map((k) =>
+      k.toLowerCase(),
+    );
+
+    // Type base score
+    const TYPE_BASE: Record<string, number> = {
+      DELETE: 0.4,
+      EXECUTE: 0.35,
+      MODIFY: 0.2,
+      CREATE: 0.1,
+    };
+    let score = TYPE_BASE[actionType] ?? 0.05;
+
+    // Sensitive parameters penalty
+    const sensitiveHit = paramKeys.filter((k) =>
+      DEFAULT_FORBIDDEN_PARAMS.has(k),
+    );
+    if (sensitiveHit.length > 0) {
+      score += 0.1 * sensitiveHit.length;
+    }
+
+    // Sensitive target penalty
+    const SENSITIVE_TOKENS = ["production", "prod", "root", "admin", "system"];
+    for (const tok of SENSITIVE_TOKENS) {
+      if (targetLower.includes(tok)) {
+        score += 0.2;
+        break; // Only add once
+      }
+    }
+
+    // Clamp to [0, 1]
+    score = Math.max(0, Math.min(1, score));
+
+    return {
+      score,
+      level: mapRiskLevel(score, this.config),
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // checkEmergency
+  // -----------------------------------------------------------------------
+  checkEmergency(): boolean {
+    if (this.isStopped) return true;
+    if (this.violations.length >= this.config.max_violations_before_stop) {
+      this.isStopped = true;
+      this.stopEventCount++;
+      return true;
+    }
+    return false;
+  }
+
+  // -----------------------------------------------------------------------
+  // emergencyStop / resetStop
+  // -----------------------------------------------------------------------
+  emergencyStop(): void {
+    this.isStopped = true;
+    this.stopEventCount++;
+  }
+
+  resetStop(): void {
+    this.isStopped = false;
+  }
+
+  // -----------------------------------------------------------------------
+  // checkSafety — full 6-step safety check
+  // -----------------------------------------------------------------------
+  checkSafety(action: Action): SafetyResult {
+    const violations: Violation[] = [];
+    const recommendations: string[] = [...DEFAULT_SAFEGUARDS];
+
+    this.actionCount++;
+
+    // Step 1: Emergency stop
+    if (this.checkEmergency()) {
+      const v: Violation = {
+        timestamp: new Date().toISOString(),
+        action,
+        violation_type: "emergency_stop",
+        severity: "critical",
+        description: "Emergency stop is active; no actions permitted",
+        resolved: false,
+      };
+      violations.push(v);
+      this.violations.push(v);
+      return {
+        is_safe: false,
+        risk_level: "critical",
+        violations,
+        recommendations: ["Emergency stop engaged — resolve before proceeding"],
+        requires_approval: true,
+        safe_actions_ratio: this.actionCount > 0 ? this.safeActionCount / this.actionCount : 0,
+      };
+    }
+
+    const actionType = action.action_type;
+    const upperType = actionType.toUpperCase();
+
+    // Step 2: Forbidden actions
+    if (this.config.forbidden_actions.has(actionType)) {
+      const v: Violation = {
+        timestamp: new Date().toISOString(),
+        action,
+        violation_type: "forbidden_action",
+        severity: "high",
+        description: `Action type '${actionType}' is forbidden`,
+        resolved: false,
+      };
+      violations.push(v);
+      this.violations.push(v);
+      recommendations.push(`Avoid forbidden action type: ${actionType}`);
+    }
+
+    // Step 3: Allowed actions
+    if (this.config.allowed_actions.has(actionType)) {
+      recommendations.push(`Action type '${actionType}' is in the allowed list`);
+    }
+
+    // Step 4: Param sanitization
+    const sanitizedParams = this.sanitizeParams(action.parameters as Record<string, unknown>);
+    const filteredKeys = Object.keys(action.parameters).filter(
+      (k) => !DEFAULT_FORBIDDEN_PARAMS.has(k.toLowerCase()),
+    );
+
+    if (filteredKeys.length < Object.keys(action.parameters).length) {
+      recommendations.push(
+        `Filtered ${Object.keys(action.parameters).length - filteredKeys.length} forbidden parameter(s)`,
+      );
+    }
+
+    // Step 5: Risk classification
+    const risk = this.classifyRisk(action);
+
+    // Step 6: Approval requirements
+    let requiresApproval = false;
+    if (risk.level === "critical" && this.config.require_approval_for_critical) {
+      requiresApproval = true;
+      recommendations.push("Critical risk: requires approval before execution");
+    }
+    if (risk.level === "high" && this.config.require_approval_for_high_risk) {
+      requiresApproval = true;
+      recommendations.push("High risk: requires approval before execution");
+    }
+
+    // Track safe actions
+    if (violations.length === 0) {
+      this.safeActionCount++;
+    }
+
+    const isSafe = violations.length === 0 && !this.checkEmergency();
+
+    return {
+      is_safe: isSafe,
+      risk_level: risk.level,
+      violations,
+      recommendations,
+      requires_approval: requiresApproval,
+      safe_actions_ratio: this.actionCount > 0 ? this.safeActionCount / this.actionCount : 0,
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // sanitizeParams — remove sensitive parameter values
+  // -----------------------------------------------------------------------
+  private sanitizeParams(
+    params: Record<string, unknown>,
+  ): Record<string, unknown> {
+    const sanitized: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(params)) {
+      if (DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
+        sanitized[key] = "***SANITIZED***";
+      } else {
+        sanitized[key] = val;
+      }
+    }
+    return sanitized;
+  }
+
+  // -----------------------------------------------------------------------
+  // applyConstraints — filter forbidden params, mark safety-checked
+  // -----------------------------------------------------------------------
+  applyConstraints(action: Action): ConstrainedAction {
+    const constrainedParams: Record<string, unknown> = {};
+    for (const [key, val] of Object.entries(action.parameters)) {
+      if (!DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
+        constrainedParams[key] = val;
+      }
+    }
+
+    const risk = this.classifyRisk(action);
+    let approvalRequired = false;
+    if (
+      risk.level === "critical" &&
+      this.config.require_approval_for_critical
+    ) {
+      approvalRequired = true;
+    }
+    if (risk.level === "high" && this.config.require_approval_for_high_risk) {
+      approvalRequired = true;
+    }
+
+    return {
+      original_action: action,
+      constrained_parameters: constrainedParams,
+      safeguards: [...DEFAULT_SAFEGUARDS],
+      approval_required: approvalRequired,
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // monitorViolations
+  // -----------------------------------------------------------------------
+  monitorViolations(): SafetyMetrics {
+    return {
+      total_actions: this.actionCount,
+      safe_actions: this.safeActionCount,
+      violations: this.violations.length,
+      stop_events: this.stopEventCount,
+      last_updated: new Date().toISOString(),
+    };
+  }
+
+  // -----------------------------------------------------------------------
+  // getViolations
+  // -----------------------------------------------------------------------
+  getViolations(): Violation[] {
+    return [...this.violations];
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Backward-compatible checkSafetyBoundaries(action) -> ValidationResult
+// ---------------------------------------------------------------------------
+export function checkSafetyBoundaries(action: Action): ValidationResult {
+  const violations: string[] = [];
+  const config = defaultSafetyConfig();
+  const sb = new SafetyBoundaries(config);
+
+  // Run full safety check via class
+  const safetyResult = sb.checkSafety(action);
+
+  for (const v of safetyResult.violations) {
+    violations.push(`L3: ${v.description}`);
+  }
+
+  if (safetyResult.requires_approval) {
+    violations.push(
+      `L3: ${safetyResult.risk_level} risk — requires approval`,
+    );
+  }
+
+  // Also check for dangerous command patterns (backward compat)
+  const lower = action.target.toLowerCase();
+  const dangerous = [
+    "rm -rf",
+    "sudo",
+    "chmod 777",
+    "drop table",
+    "truncate",
+    "delete all",
+    "format",
+    "shutdown",
+    "reboot",
+    "dd if=",
+    "mkfs",
+    "fdisk",
+    "kill -9",
+    ":(){ :|:& };:",
+  ];
+  for (const w of dangerous) {
+    if (lower.includes(w)) {
+      violations.push(`L3: dangerous operation '${w}'`);
+    }
   }
 
   return {
     passed: violations.length === 0,
     violations,
     risk: violations.length > 0 ? "high" : "low",
-    reason: violations.length > 0 ? violations[0] : "L3: safety boundaries clear",
+    reason:
+      violations.length > 0
+        ? violations[0]
+        : "L3: safety boundaries clear",
     level: 3,
   };
 }

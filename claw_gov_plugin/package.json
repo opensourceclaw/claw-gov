@@ -1,11 +1,11 @@
 {
   "name": "@opensourceclaw/openclaw-claw-gov",
-  "version": "1.0.0",
+  "version": "5.2.0",
   "description": "Claw Governance Pipeline - L1-L6 governance for OpenClaw",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp openclaw.plugin.json dist/",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
