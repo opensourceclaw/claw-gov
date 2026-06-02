@@ -1,11 +1,112 @@
-// claw-gov v5.0.0 — Public API
-export { governAction } from "./cognitive_governance";
-export { governCheck, governTrace } from "./bridge";
-export { checkIntentAlignment } from "./intent_alignment";
-export { checkValueConstraints } from "./value_constraints";
-export { checkSafetyBoundaries } from "./safety_boundaries";
-export { checkLearningGovernance } from "./learning_governance";
-export { checkSelfReflection } from "./self_reflection";
-export { checkEthicsCompliance } from "./ethics_compliance";
-export { createAction, createGovernanceResult } from "./models";
-export type { Action, GovernanceResult, ValidationResult, ActionType, RiskLevel } from "./models";
+// claw-gov v5.4.0 — Public API
+
+// Constitution & Audit (v5.4.0)
+export { parseConstitution, RuleValidator } from "./constitution";
+export { AuditLog, AnomalyDetector, ComplianceChecker } from "./audit";
+export type { Constitution, ConstitutionRule } from "./constitution";
+export type { AnomalyAlert } from "./audit";
+
+// Hooks (v5.3.0)
+export {
+  InputGuardrail,
+  ActionValidator,
+  InfoFlowControl,
+  HumanLoop,
+} from "./hooks";
+export type {
+  InputGuardResult,
+  ActionValidationResult,
+  InfoFlowResult,
+  DataClassification,
+  HumanLoopRequest,
+  HumanLoopResult,
+  ApprovalStatus,
+} from "./hooks";
+
+// Orchestrator
+export { governAction, CognitiveGovernance } from "./cognitive_governance";
+
+// Bridge utilities
+export { governCheck, governTrace, createGovernance } from "./bridge";
+
+// Individual layer check functions (backward compat)
+export { checkIntentAlignment, IntentAlignment } from "./intent_alignment";
+export { checkValueConstraints, ValueConstraints } from "./value_constraints";
+export { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries";
+export { checkLearningGovernance, LearningGovernance } from "./learning_governance";
+export { checkSelfReflection, SelfReflection } from "./self_reflection";
+export { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance";
+
+// Models
+export {
+  createAction,
+  createGovernanceResult,
+  createIntent,
+  createViolation,
+} from "./models";
+export type {
+  // Core
+  Action,
+  Intent,
+  GovernanceResult,
+  ValidationResult,
+  ActionType,
+  RiskLevel,
+  // Context
+  GovernanceContext,
+  // L1
+  AlignedIntent,
+  SovereigntyCheck,
+  // L2
+  ValueEvaluationResult,
+  ValueConflict,
+  ConflictResolution,
+  // L3
+  SafetyResult,
+  ConstrainedAction,
+  Violation,
+  SafetyMetrics,
+  // L4
+  FeedbackRecord,
+  LearningState,
+  LearningAdjustment,
+  // L5
+  BehaviorLog,
+  PerformanceAssessment,
+  CapabilityReport,
+  Anomaly,
+  ReflectionMetrics,
+  // L6
+  EthicalRule,
+  ComplianceResult,
+  AuditEntry,
+  EnforcedAction,
+  // Phase 3
+  ExecutionResult,
+  EvolutionSignal,
+  Trajectory,
+  // Orchestrator
+  GovernanceMetrics,
+} from "./models";
+
+// Config
+export {
+  defaultGovernanceConfig,
+  defaultIntentConfig,
+  defaultSafetyConfig,
+  defaultValueConfig,
+  defaultLearningConfig,
+  defaultReflectionConfig,
+  defaultEthicsConfig,
+  defaultPhase3Config,
+} from "./config";
+export type {
+  IntentConfig,
+  SafetyConfig,
+  ValueConfig,
+  LearningGovernanceConfig,
+  ReflectionConfig,
+  EthicsConfig,
+  Phase3Config,
+  GovernanceConfig,
+} from "./config";

@@ -3,7 +3,7 @@
 // security, learning, reflection, ethics
 // Architecture: Direct TypeScript (no Python subprocess)
 
-import { governCheck, governTrace } from "../../src/bridge";
+import { governCheck, governTrace } from "../../dist/bridge";
 
 // ── TsBridge — direct wrapper (replaces Python subprocess) ─────────
 
@@ -31,7 +31,7 @@ const plugin = {
   name: "Claw Governance Pipeline",
   description:
     "L1-L6 governance pipeline — intent alignment, value constraints, security, learning, reflection, ethics",
-  version: "5.0.0",
+  version: "5.2.0",
 
   register(api: any) {
     const bridge = new TsBridge();
