@@ -1,7 +1,21 @@
 "use strict";
-// claw-gov v5.2.0 — Public API
+// claw-gov v5.4.0 — Public API
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defaultPhase3Config = exports.defaultEthicsConfig = exports.defaultReflectionConfig = exports.defaultLearningConfig = exports.defaultValueConfig = exports.defaultSafetyConfig = exports.defaultIntentConfig = exports.defaultGovernanceConfig = exports.createViolation = exports.createIntent = exports.createGovernanceResult = exports.createAction = exports.EthicsCompliance = exports.checkEthicsCompliance = exports.SelfReflection = exports.checkSelfReflection = exports.LearningGovernance = exports.checkLearningGovernance = exports.SafetyBoundaries = exports.checkSafetyBoundaries = exports.ValueConstraints = exports.checkValueConstraints = exports.IntentAlignment = exports.checkIntentAlignment = exports.createGovernance = exports.governTrace = exports.governCheck = exports.CognitiveGovernance = exports.governAction = void 0;
+exports.defaultPhase3Config = exports.defaultEthicsConfig = exports.defaultReflectionConfig = exports.defaultLearningConfig = exports.defaultValueConfig = exports.defaultSafetyConfig = exports.defaultIntentConfig = exports.defaultGovernanceConfig = exports.createViolation = exports.createIntent = exports.createGovernanceResult = exports.createAction = exports.EthicsCompliance = exports.checkEthicsCompliance = exports.SelfReflection = exports.checkSelfReflection = exports.LearningGovernance = exports.checkLearningGovernance = exports.SafetyBoundaries = exports.checkSafetyBoundaries = exports.ValueConstraints = exports.checkValueConstraints = exports.IntentAlignment = exports.checkIntentAlignment = exports.createGovernance = exports.governTrace = exports.governCheck = exports.CognitiveGovernance = exports.governAction = exports.HumanLoop = exports.InfoFlowControl = exports.ActionValidator = exports.InputGuardrail = exports.ComplianceChecker = exports.AnomalyDetector = exports.AuditLog = exports.RuleValidator = exports.parseConstitution = void 0;
+// Constitution & Audit (v5.4.0)
+var constitution_1 = require("./constitution");
+Object.defineProperty(exports, "parseConstitution", { enumerable: true, get: function () { return constitution_1.parseConstitution; } });
+Object.defineProperty(exports, "RuleValidator", { enumerable: true, get: function () { return constitution_1.RuleValidator; } });
+var audit_1 = require("./audit");
+Object.defineProperty(exports, "AuditLog", { enumerable: true, get: function () { return audit_1.AuditLog; } });
+Object.defineProperty(exports, "AnomalyDetector", { enumerable: true, get: function () { return audit_1.AnomalyDetector; } });
+Object.defineProperty(exports, "ComplianceChecker", { enumerable: true, get: function () { return audit_1.ComplianceChecker; } });
+// Hooks (v5.3.0)
+var hooks_1 = require("./hooks");
+Object.defineProperty(exports, "InputGuardrail", { enumerable: true, get: function () { return hooks_1.InputGuardrail; } });
+Object.defineProperty(exports, "ActionValidator", { enumerable: true, get: function () { return hooks_1.ActionValidator; } });
+Object.defineProperty(exports, "InfoFlowControl", { enumerable: true, get: function () { return hooks_1.InfoFlowControl; } });
+Object.defineProperty(exports, "HumanLoop", { enumerable: true, get: function () { return hooks_1.HumanLoop; } });
 // Orchestrator
 var cognitive_governance_1 = require("./cognitive_governance");
 Object.defineProperty(exports, "governAction", { enumerable: true, get: function () { return cognitive_governance_1.governAction; } });
