@@ -33,5 +33,6 @@
       "govern_check",
       "govern_trace"
     ]
-  }
+  },
+  "kind": "governance"
 }

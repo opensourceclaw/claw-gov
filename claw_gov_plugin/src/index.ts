@@ -3,7 +3,7 @@
 // security, learning, reflection, ethics
 // Architecture: Direct TypeScript (no Python subprocess)
 
-import { governCheck, governTrace } from "../../dist/bridge";
+import { governCheck, governTrace } from "../../../dist/bridge";
 
 // ── TsBridge — direct wrapper (replaces Python subprocess) ─────────
 
