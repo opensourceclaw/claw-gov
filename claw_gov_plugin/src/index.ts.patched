@@ -1,0 +1,2 @@
+import { governCheck, governTrace } from "../../../dist/bridge";
+// @ts-nocheck
