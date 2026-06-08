@@ -1,8 +1,8 @@
 // claw-gov v5.2.0 — ClawMem Bridge
-import { governAction } from "./cognitive_governance.js";
-import { CognitiveGovernance } from "./cognitive_governance.js";
-import { createAction } from "./models.js";
-import type { GovernanceConfig } from "./config.js";
+import { governAction } from "./cognitive_governance";
+import { CognitiveGovernance } from "./cognitive_governance";
+import { createAction } from "./models";
+import type { GovernanceConfig } from "./config";
 
 export function governCheck(
   action: string,

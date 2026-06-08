@@ -6,9 +6,9 @@ import type {
   Intent,
   AlignedIntent,
   SovereigntyCheck,
-} from "./models.js";
-import type { IntentConfig } from "./config.js";
-import { defaultIntentConfig } from "./config.js";
+} from "./models";
+import type { IntentConfig } from "./config";
+import { defaultIntentConfig } from "./config";
 
 // ---------------------------------------------------------------------------
 // 18 keyword patterns: [regex, actionType, confidence]

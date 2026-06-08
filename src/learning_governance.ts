@@ -1,9 +1,9 @@
 // claw-gov v5.2.0 — L4: Learning Governance
 // Ported from Python v4.7.1 full production logic
 
-import type { Action, FeedbackRecord, LearningAdjustment, LearningState, ValidationResult } from "./models.js";
-import { defaultLearningConfig } from "./config.js";
-import type { LearningGovernanceConfig } from "./config.js";
+import type { Action, FeedbackRecord, LearningAdjustment, LearningState, ValidationResult } from "./models";
+import { defaultLearningConfig } from "./config";
+import type { LearningGovernanceConfig } from "./config";
 
 // ---------------------------------------------------------------------------
 // Backward-compat standalone function (kept from v5.0.0)
