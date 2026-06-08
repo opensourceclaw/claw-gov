@@ -1,12 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ValueConstraints = exports.PRIVACY_SENSITIVE_PARAMS = void 0;
-exports.checkValueConstraints = checkValueConstraints;
-const config_1 = require("./config");
+import { defaultValueConfig } from "./config.js";
 // ---------------------------------------------------------------------------
 // Privacy sensitive parameter names
 // ---------------------------------------------------------------------------
-exports.PRIVACY_SENSITIVE_PARAMS = new Set([
+export const PRIVACY_SENSITIVE_PARAMS = new Set([
     "password",
     "secret",
     "token",
@@ -26,11 +22,11 @@ exports.PRIVACY_SENSITIVE_PARAMS = new Set([
 // ---------------------------------------------------------------------------
 // ValueConstraints class
 // ---------------------------------------------------------------------------
-class ValueConstraints {
+export class ValueConstraints {
     config;
     values = {};
     constructor(config) {
-        const defaults = (0, config_1.defaultValueConfig)();
+        const defaults = defaultValueConfig();
         this.config = {
             ...defaults,
             ...config,
@@ -95,7 +91,7 @@ class ValueConstraints {
         valueScores.safety = safetyScore;
         // --- privacy ---
         let privacyScore = 1.0;
-        const sensitiveParamsHit = paramKeys.filter((k) => exports.PRIVACY_SENSITIVE_PARAMS.has(k));
+        const sensitiveParamsHit = paramKeys.filter((k) => PRIVACY_SENSITIVE_PARAMS.has(k));
         if (sensitiveParamsHit.length > 0) {
             privacyScore -= 0.3 * sensitiveParamsHit.length;
         }
@@ -249,13 +245,12 @@ class ValueConstraints {
         return resolutions;
     }
 }
-exports.ValueConstraints = ValueConstraints;
 // ---------------------------------------------------------------------------
 // Backward-compatible checkValueConstraints(action) -> ValidationResult
 // ---------------------------------------------------------------------------
-function checkValueConstraints(action) {
+export function checkValueConstraints(action) {
     const violations = [];
-    const config = (0, config_1.defaultValueConfig)();
+    const config = defaultValueConfig();
     const vc = new ValueConstraints(config);
     const evaluation = vc.checkAlignment(action);
     violations.push(...evaluation.violations);

@@ -1,15 +1,9 @@
-"use strict";
 // claw-gov v5.2.0 — Core data models (TypeScript)
 // Ported from Python v4.7.1 full type hierarchy
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.createAction = createAction;
-exports.createGovernanceResult = createGovernanceResult;
-exports.createIntent = createIntent;
-exports.createViolation = createViolation;
 // ---------------------------------------------------------------------------
 // Factory Functions (v5.0.0 compatibility preserved)
 // ---------------------------------------------------------------------------
-function createAction(target, type = "modify", ctx = null) {
+export function createAction(target, type = "modify", ctx = null) {
     return {
         action_type: type,
         target,
@@ -18,7 +12,7 @@ function createAction(target, type = "modify", ctx = null) {
         timestamp: new Date().toISOString(),
     };
 }
-function createGovernanceResult(approved, violations = [], meta = {}) {
+export function createGovernanceResult(approved, violations = [], meta = {}) {
     return {
         approved,
         violations,
@@ -26,7 +20,7 @@ function createGovernanceResult(approved, violations = [], meta = {}) {
         timestamp: new Date().toISOString(),
     };
 }
-function createIntent(input) {
+export function createIntent(input) {
     return {
         action_type: "query",
         target: input || "",
@@ -38,7 +32,7 @@ function createIntent(input) {
         violations: [],
     };
 }
-function createViolation(desc, severity, action) {
+export function createViolation(desc, severity, action) {
     return {
         timestamp: new Date().toISOString(),
         action: action ?? createAction(""),

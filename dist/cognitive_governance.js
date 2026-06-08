@@ -1,21 +1,17 @@
-"use strict";
 // claw-gov v5.2.0 — Cognitive Governance Orchestrator (L1-L6)
 // Ported from Python v4.7.1
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CognitiveGovernance = void 0;
-exports.governAction = governAction;
-const intent_alignment_1 = require("./intent_alignment");
-const value_constraints_1 = require("./value_constraints");
-const safety_boundaries_1 = require("./safety_boundaries");
-const learning_governance_1 = require("./learning_governance");
-const self_reflection_1 = require("./self_reflection");
-const ethics_compliance_1 = require("./ethics_compliance");
-const models_1 = require("./models");
-const config_1 = require("./config");
+import { checkIntentAlignment, IntentAlignment } from "./intent_alignment.js";
+import { checkValueConstraints, ValueConstraints } from "./value_constraints.js";
+import { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries.js";
+import { checkLearningGovernance, LearningGovernance } from "./learning_governance.js";
+import { checkSelfReflection, SelfReflection } from "./self_reflection.js";
+import { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance.js";
+import { createIntent } from "./models.js";
+import { defaultGovernanceConfig } from "./config.js";
 // ---------------------------------------------------------------------------
 // Existing standalone function (v5.0.0 backward compat)
 // ---------------------------------------------------------------------------
-function governAction(action) {
+export function governAction(action) {
     const violations = [];
     const layersExecuted = [];
     const results = [];
@@ -33,9 +29,9 @@ function governAction(action) {
             approved = false;
         }
     };
-    run(intent_alignment_1.checkIntentAlignment, "L1");
-    run(value_constraints_1.checkValueConstraints, "L2");
-    run(safety_boundaries_1.checkSafetyBoundaries, "L3");
+    run(checkIntentAlignment, "L1");
+    run(checkValueConstraints, "L2");
+    run(checkSafetyBoundaries, "L3");
     if (!approved) {
         const last = results[results.length - 1];
         if (last && last.level === 3) {
@@ -47,9 +43,9 @@ function governAction(action) {
             };
         }
     }
-    run(learning_governance_1.checkLearningGovernance, "L4");
-    run(self_reflection_1.checkSelfReflection, "L5");
-    run(ethics_compliance_1.checkEthicsCompliance, "L6");
+    run(checkLearningGovernance, "L4");
+    run(checkSelfReflection, "L5");
+    run(checkEthicsCompliance, "L6");
     return {
         approved,
         violations,
@@ -60,7 +56,7 @@ function governAction(action) {
 // ---------------------------------------------------------------------------
 // Full orchestrator class (v5.2.0)
 // ---------------------------------------------------------------------------
-class CognitiveGovernance {
+export class CognitiveGovernance {
     config;
     _l1;
     _l2;
@@ -70,13 +66,13 @@ class CognitiveGovernance {
     _l6;
     _metrics;
     constructor(config) {
-        this.config = (0, config_1.defaultGovernanceConfig)(config);
-        this._l1 = new intent_alignment_1.IntentAlignment(this.config.intent_config);
-        this._l2 = new value_constraints_1.ValueConstraints(this.config.value_config);
-        this._l3 = new safety_boundaries_1.SafetyBoundaries(this.config.safety_config);
-        this._l4 = new learning_governance_1.LearningGovernance(this.config.learning_config);
-        this._l5 = new self_reflection_1.SelfReflection(this.config.reflection_config);
-        this._l6 = new ethics_compliance_1.EthicsCompliance(this.config.ethics_config);
+        this.config = defaultGovernanceConfig(config);
+        this._l1 = new IntentAlignment(this.config.intent_config);
+        this._l2 = new ValueConstraints(this.config.value_config);
+        this._l3 = new SafetyBoundaries(this.config.safety_config);
+        this._l4 = new LearningGovernance(this.config.learning_config);
+        this._l5 = new SelfReflection(this.config.reflection_config);
+        this._l6 = new EthicsCompliance(this.config.ethics_config);
         this._metrics = {
             total_requests: 0,
             approved_requests: 0,
@@ -93,7 +89,7 @@ class CognitiveGovernance {
         let constrainedAction = undefined;
         this._metrics.total_requests += 1;
         // L1: Intent Alignment
-        const syntheticIntent = (0, models_1.createIntent)(action.target || action.action_type);
+        const syntheticIntent = createIntent(action.target || action.action_type);
         syntheticIntent.action_type = action.action_type;
         syntheticIntent.confidence = 1.0;
         const intentViolations = this._l1.validateIntent(syntheticIntent);
@@ -243,4 +239,3 @@ class CognitiveGovernance {
         };
     }
 }
-exports.CognitiveGovernance = CognitiveGovernance;

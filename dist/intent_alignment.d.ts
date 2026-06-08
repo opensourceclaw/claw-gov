@@ -1,5 +1,5 @@
-import type { Action, ValidationResult, Intent, AlignedIntent, SovereigntyCheck } from "./models";
-import type { IntentConfig } from "./config";
+import type { Action, ValidationResult, Intent, AlignedIntent, SovereigntyCheck } from "./models.js";
+import type { IntentConfig } from "./config.js";
 export declare const KEYWORD_PATTERNS: Array<[RegExp, string, number]>;
 export declare const TYPE_PRIORITY: Record<string, number>;
 export declare const SUFFIX_PATTERNS: RegExp;

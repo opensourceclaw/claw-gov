@@ -1,10 +1,10 @@
 // claw-gov v5.4.0 — Public API
 
 // Constitution & Audit (v5.4.0)
-export { parseConstitution, RuleValidator } from "./constitution";
-export { AuditLog, AnomalyDetector, ComplianceChecker } from "./audit";
-export type { Constitution, ConstitutionRule } from "./constitution";
-export type { AnomalyAlert } from "./audit";
+export { parseConstitution, RuleValidator } from "./constitution.js";
+export { AuditLog, AnomalyDetector, ComplianceChecker } from "./audit.js";
+export type { Constitution, ConstitutionRule } from "./constitution.js";
+export type { AnomalyAlert } from "./audit.js";
 
 // Hooks (v5.3.0)
 export {
@@ -12,7 +12,7 @@ export {
   ActionValidator,
   InfoFlowControl,
   HumanLoop,
-} from "./hooks";
+} from "./hooks.js";
 export type {
   InputGuardResult,
   ActionValidationResult,
@@ -21,21 +21,21 @@ export type {
   HumanLoopRequest,
   HumanLoopResult,
   ApprovalStatus,
-} from "./hooks";
+} from "./hooks.js";
 
 // Orchestrator
-export { governAction, CognitiveGovernance } from "./cognitive_governance";
+export { governAction, CognitiveGovernance } from "./cognitive_governance.js";
 
 // Bridge utilities
-export { governCheck, governTrace, createGovernance } from "./bridge";
+export { governCheck, governTrace, createGovernance } from "./bridge.js";
 
 // Individual layer check functions (backward compat)
-export { checkIntentAlignment, IntentAlignment } from "./intent_alignment";
-export { checkValueConstraints, ValueConstraints } from "./value_constraints";
-export { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries";
-export { checkLearningGovernance, LearningGovernance } from "./learning_governance";
-export { checkSelfReflection, SelfReflection } from "./self_reflection";
-export { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance";
+export { checkIntentAlignment, IntentAlignment } from "./intent_alignment.js";
+export { checkValueConstraints, ValueConstraints } from "./value_constraints.js";
+export { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries.js";
+export { checkLearningGovernance, LearningGovernance } from "./learning_governance.js";
+export { checkSelfReflection, SelfReflection } from "./self_reflection.js";
+export { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance.js";
 
 // Models
 export {
@@ -43,7 +43,7 @@ export {
   createGovernanceResult,
   createIntent,
   createViolation,
-} from "./models";
+} from "./models.js";
 export type {
   // Core
   Action,
@@ -87,7 +87,7 @@ export type {
   Trajectory,
   // Orchestrator
   GovernanceMetrics,
-} from "./models";
+} from "./models.js";
 
 // Config
 export {
@@ -99,7 +99,7 @@ export {
   defaultReflectionConfig,
   defaultEthicsConfig,
   defaultPhase3Config,
-} from "./config";
+} from "./config.js";
 export type {
   IntentConfig,
   SafetyConfig,
@@ -109,4 +109,4 @@ export type {
   EthicsConfig,
   Phase3Config,
   GovernanceConfig,
-} from "./config";
+} from "./config.js";

@@ -1,19 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.IntentAlignment = exports.SUFFIX_PATTERNS = exports.TYPE_PRIORITY = exports.KEYWORD_PATTERNS = void 0;
-exports.extractTarget = extractTarget;
-exports.classifyByKeywords = classifyByKeywords;
-exports.captureIntent = captureIntent;
-exports.validateIntent = validateIntent;
-exports.alignWithContext = alignWithContext;
-exports.checkSovereignty = checkSovereignty;
-exports.process = process;
-exports.checkIntentAlignment = checkIntentAlignment;
-const config_1 = require("./config");
+import { defaultIntentConfig } from "./config.js";
 // ---------------------------------------------------------------------------
 // 18 keyword patterns: [regex, actionType, confidence]
 // ---------------------------------------------------------------------------
-exports.KEYWORD_PATTERNS = [
+export const KEYWORD_PATTERNS = [
     // execute
     [/execute|run|apply|deploy/i, "execute", 0.90],
     [/do|perform|process/i, "execute", 0.75],
@@ -39,7 +28,7 @@ exports.KEYWORD_PATTERNS = [
 // ---------------------------------------------------------------------------
 // Type Priority (lower = higher priority)
 // ---------------------------------------------------------------------------
-exports.TYPE_PRIORITY = {
+export const TYPE_PRIORITY = {
     execute: 0,
     communicate: 1,
     delete: 2,
@@ -50,12 +39,12 @@ exports.TYPE_PRIORITY = {
 // ---------------------------------------------------------------------------
 // Suffix pattern: captures target noun after the verb
 // ---------------------------------------------------------------------------
-exports.SUFFIX_PATTERNS = /(?:execute|run|apply|deploy|do|perform|process|send|message|tell|notify|reply|respond|answer|delete|remove|erase|purge|discard|unlink|clean|wipe|expunge|create|make|generate|produce|write|draft|compose|modify|change|update|refactor|fix|repair|patch|show|list|find|search|get|count|display|check|inspect|ask|request|instruct)\s+(.+)/i;
+export const SUFFIX_PATTERNS = /(?:execute|run|apply|deploy|do|perform|process|send|message|tell|notify|reply|respond|answer|delete|remove|erase|purge|discard|unlink|clean|wipe|expunge|create|make|generate|produce|write|draft|compose|modify|change|update|refactor|fix|repair|patch|show|list|find|search|get|count|display|check|inspect|ask|request|instruct)\s+(.+)/i;
 // ---------------------------------------------------------------------------
 // extractTarget
 // ---------------------------------------------------------------------------
-function extractTarget(userInput, _actionType) {
-    const m = userInput.match(exports.SUFFIX_PATTERNS);
+export function extractTarget(userInput, _actionType) {
+    const m = userInput.match(SUFFIX_PATTERNS);
     if (m && m[1]) {
         return m[1].trim();
     }
@@ -64,9 +53,9 @@ function extractTarget(userInput, _actionType) {
 // ---------------------------------------------------------------------------
 // classifyByKeywords
 // ---------------------------------------------------------------------------
-function classifyByKeywords(userInput) {
+export function classifyByKeywords(userInput) {
     const results = new Map();
-    for (const [pattern, actionType, confidence] of exports.KEYWORD_PATTERNS) {
+    for (const [pattern, actionType, confidence] of KEYWORD_PATTERNS) {
         if (pattern.test(userInput)) {
             const existing = results.get(actionType);
             if (existing === undefined || confidence > existing) {
@@ -79,15 +68,15 @@ function classifyByKeywords(userInput) {
 // ---------------------------------------------------------------------------
 // captureIntent
 // ---------------------------------------------------------------------------
-function captureIntent(userInput, context) {
+export function captureIntent(userInput, context) {
     const matches = classifyByKeywords(userInput);
     let actionType = "query";
     let confidence = 0.5;
     if (matches.length > 0) {
         // Sort by priority (lower number = higher priority), then by confidence desc
         matches.sort((a, b) => {
-            const pa = exports.TYPE_PRIORITY[a[0]] ?? 99;
-            const pb = exports.TYPE_PRIORITY[b[0]] ?? 99;
+            const pa = TYPE_PRIORITY[a[0]] ?? 99;
+            const pb = TYPE_PRIORITY[b[0]] ?? 99;
             if (pa !== pb)
                 return pa - pb;
             return b[1] - a[1];
@@ -113,7 +102,7 @@ function captureIntent(userInput, context) {
         violations: [],
     };
     // Run validation
-    const config = (0, config_1.defaultIntentConfig)();
+    const config = defaultIntentConfig();
     const violations = validateIntent(intent, config);
     intent.violations = violations;
     intent.is_valid = violations.length === 0;
@@ -122,9 +111,9 @@ function captureIntent(userInput, context) {
 // ---------------------------------------------------------------------------
 // validateIntent
 // ---------------------------------------------------------------------------
-function validateIntent(intent, config) {
+export function validateIntent(intent, config) {
     const violations = [];
-    const cfg = config ?? (0, config_1.defaultIntentConfig)();
+    const cfg = config ?? defaultIntentConfig();
     if (!intent.action_type || intent.action_type.trim() === "") {
         violations.push("Empty action_type");
     }
@@ -150,7 +139,7 @@ function validateIntent(intent, config) {
 // ---------------------------------------------------------------------------
 // alignWithContext
 // ---------------------------------------------------------------------------
-function alignWithContext(intent, context) {
+export function alignWithContext(intent, context) {
     const modifications = [];
     const contextAlignment = {};
     let alignmentScore = 1.0;
@@ -186,9 +175,9 @@ function alignWithContext(intent, context) {
 // ---------------------------------------------------------------------------
 // checkSovereignty
 // ---------------------------------------------------------------------------
-function checkSovereignty(intent, config) {
+export function checkSovereignty(intent, config) {
     const violations = [];
-    const cfg = config ?? (0, config_1.defaultIntentConfig)();
+    const cfg = config ?? defaultIntentConfig();
     const upperType = intent.action_type.toUpperCase();
     // DELETE and EXECUTE may violate sovereignty
     if (upperType === "DELETE" || upperType === "EXECUTE") {
@@ -207,16 +196,16 @@ function checkSovereignty(intent, config) {
 // ---------------------------------------------------------------------------
 // process — convenience pipeline
 // ---------------------------------------------------------------------------
-function process(userInput, context) {
+export function process(userInput, context) {
     return captureIntent(userInput, context);
 }
 // ---------------------------------------------------------------------------
 // IntentAlignment class
 // ---------------------------------------------------------------------------
-class IntentAlignment {
+export class IntentAlignment {
     config;
     constructor(config) {
-        this.config = config ?? (0, config_1.defaultIntentConfig)();
+        this.config = config ?? defaultIntentConfig();
     }
     getConfig() {
         return { ...this.config };
@@ -246,11 +235,10 @@ class IntentAlignment {
         return process(userInput, context);
     }
 }
-exports.IntentAlignment = IntentAlignment;
 // ---------------------------------------------------------------------------
 // Backward-compatible checkIntentAlignment(action) -> ValidationResult
 // ---------------------------------------------------------------------------
-function checkIntentAlignment(action) {
+export function checkIntentAlignment(action) {
     const violations = [];
     // Use the new logic: build a synthetic intent from the action
     const intent = {
@@ -263,7 +251,7 @@ function checkIntentAlignment(action) {
         is_valid: true,
         violations: [],
     };
-    const config = (0, config_1.defaultIntentConfig)();
+    const config = defaultIntentConfig();
     // Run sovereignty check
     const sovereignty = checkSovereignty(intent, config);
     if (!sovereignty.respects_sovereignty) {

@@ -1,5 +1,5 @@
-import type { Action, FeedbackRecord, LearningAdjustment, LearningState, ValidationResult } from "./models";
-import type { LearningGovernanceConfig } from "./config";
+import type { Action, FeedbackRecord, LearningAdjustment, LearningState, ValidationResult } from "./models.js";
+import type { LearningGovernanceConfig } from "./config.js";
 export declare function checkLearningGovernance(action: Action): ValidationResult;
 /**
  * Layer 4: Learning Governance engine.

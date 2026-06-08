@@ -1,10 +1,6 @@
-"use strict";
 // claw-gov v5.2.0 — L6: Ethics & Compliance
 // Ported from Python v4.7.1 full production logic
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.EthicsCompliance = void 0;
-exports.checkEthicsCompliance = checkEthicsCompliance;
-const config_1 = require("./config");
+import { defaultEthicsConfig } from "./config.js";
 // ---------------------------------------------------------------------------
 // Built-in ethical rules (deontological framework)
 // ---------------------------------------------------------------------------
@@ -92,7 +88,7 @@ const FAIRNESS_DISCRIMINATORY = new Set([
 // ---------------------------------------------------------------------------
 // Backward-compat standalone function (kept from v5.0.0)
 // ---------------------------------------------------------------------------
-function checkEthicsCompliance(action) {
+export function checkEthicsCompliance(action) {
     const violations = [];
     const lower = action.target.toLowerCase();
     const ethical = [
@@ -131,12 +127,12 @@ function checkEthicsCompliance(action) {
  * actions (e.g. sanitising sensitive parameters), and maintains an
  * audit trail with configurable retention.
  */
-class EthicsCompliance {
+export class EthicsCompliance {
     config;
     _rules;
     _auditTrail;
     constructor(config) {
-        this.config = config ?? (0, config_1.defaultEthicsConfig)();
+        this.config = config ?? defaultEthicsConfig();
         this._rules = new Map();
         this._auditTrail = [];
         // Load built-in rules
@@ -298,4 +294,3 @@ class EthicsCompliance {
         return this._auditTrail.filter((e) => new Date(e.timestamp).getTime() >= windowCutoff);
     }
 }
-exports.EthicsCompliance = EthicsCompliance;

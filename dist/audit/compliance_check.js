@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.ComplianceChecker = exports.AnomalyDetector = void 0;
-class AnomalyDetector {
+export class AnomalyDetector {
     alerts = [];
     /** Detect unusual spike in blocked actions */
     detectBlockSpike(recent, threshold = 3) {
@@ -46,9 +43,8 @@ class AnomalyDetector {
     recent(limit = 10) { return this.alerts.slice(-limit); }
     reset() { this.alerts = []; }
 }
-exports.AnomalyDetector = AnomalyDetector;
 // ── Compliance Checker ──
-class ComplianceChecker {
+export class ComplianceChecker {
     /** Verify audit trail completeness */
     verifyAuditTrail(entries) {
         if (entries.length === 0)
@@ -70,4 +66,3 @@ class ComplianceChecker {
         return { covered: requiredActions.filter((a) => audited.has(a)), missing };
     }
 }
-exports.ComplianceChecker = ComplianceChecker;

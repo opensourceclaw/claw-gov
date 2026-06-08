@@ -10,10 +10,10 @@ import type {
   ReflectionMetrics,
   RiskLevel,
   ValidationResult,
-} from "./models";
-import { createAction } from "./models";
-import { defaultReflectionConfig } from "./config";
-import type { ReflectionConfig } from "./config";
+} from "./models.js";
+import { createAction } from "./models.js";
+import { defaultReflectionConfig } from "./config.js";
+import type { ReflectionConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // Default known capabilities

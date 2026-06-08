@@ -7,9 +7,9 @@ import type {
   ConstrainedAction,
   Violation,
   SafetyMetrics,
-} from "./models";
-import type { SafetyConfig } from "./config";
-import { defaultSafetyConfig } from "./config";
+} from "./models.js";
+import type { SafetyConfig } from "./config.js";
+import { defaultSafetyConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // DEFAULT_FORBIDDEN_PARAMS
