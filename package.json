@@ -1,6 +1,6 @@
 {
   "name": "claw-gov",
-  "version": "6.3.0",
+  "version": "6.3.1",
   "description": "L1-L6 Governance Pipeline for AI agents (TypeScript)",
   "main": "dist/index.js",
   "scripts": {

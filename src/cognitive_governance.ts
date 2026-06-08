@@ -1,13 +1,13 @@
 // claw-gov v5.2.0 — Cognitive Governance Orchestrator (L1-L6)
 // Ported from Python v4.7.1
 
-import { checkIntentAlignment, IntentAlignment } from "./intent_alignment.js";
-import { checkValueConstraints, ValueConstraints } from "./value_constraints.js";
-import { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries.js";
-import { checkLearningGovernance, LearningGovernance } from "./learning_governance.js";
-import { checkSelfReflection, SelfReflection } from "./self_reflection.js";
-import { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance.js";
-import { createIntent } from "./models.js";
+import { checkIntentAlignment, IntentAlignment } from "./intent_alignment";
+import { checkValueConstraints, ValueConstraints } from "./value_constraints";
+import { checkSafetyBoundaries, SafetyBoundaries } from "./safety_boundaries";
+import { checkLearningGovernance, LearningGovernance } from "./learning_governance";
+import { checkSelfReflection, SelfReflection } from "./self_reflection";
+import { checkEthicsCompliance, EthicsCompliance } from "./ethics_compliance";
+import { createIntent } from "./models";
 import type {
   Action,
   GovernanceResult,
@@ -15,9 +15,9 @@ import type {
   Violation,
   SafetyMetrics,
   GovernanceMetrics,
-} from "./models.js";
-import type { GovernanceConfig } from "./config.js";
-import { defaultGovernanceConfig } from "./config.js";
+} from "./models";
+import type { GovernanceConfig } from "./config";
+import { defaultGovernanceConfig } from "./config";
 
 // ---------------------------------------------------------------------------
 // Existing standalone function (v5.0.0 backward compat)
