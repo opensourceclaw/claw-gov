@@ -6,8 +6,8 @@ import type {
   ValueEvaluationResult,
   ValueConflict,
   ConflictResolution,
-} from "./models";
-import { type ValueConfig, defaultValueConfig } from "./config";
+} from "./models.js";
+import { type ValueConfig, defaultValueConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // Privacy sensitive parameter names

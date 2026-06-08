@@ -1,14 +1,10 @@
-"use strict";
 // claw-gov v5.2.0 — L4: Learning Governance
 // Ported from Python v4.7.1 full production logic
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.LearningGovernance = void 0;
-exports.checkLearningGovernance = checkLearningGovernance;
-const config_1 = require("./config");
+import { defaultLearningConfig } from "./config.js";
 // ---------------------------------------------------------------------------
 // Backward-compat standalone function (kept from v5.0.0)
 // ---------------------------------------------------------------------------
-function checkLearningGovernance(action) {
+export function checkLearningGovernance(action) {
     const meta = action.context ?? {};
     const repeatOps = Number(meta.repeat_ops ?? 0);
     if (repeatOps > 50) {
@@ -37,12 +33,12 @@ function checkLearningGovernance(action) {
  * Controls learning metadata -- rate, direction, convergence -- and
  * validates learning state.
  */
-class LearningGovernance {
+export class LearningGovernance {
     config;
     _state;
     _feedbackHistory;
     constructor(config) {
-        this.config = config ?? (0, config_1.defaultLearningConfig)();
+        this.config = config ?? defaultLearningConfig();
         this._state = {
             current_rate: this.config.base_learning_rate,
             total_updates: 0,
@@ -152,4 +148,3 @@ class LearningGovernance {
         return { ...this._state };
     }
 }
-exports.LearningGovernance = LearningGovernance;

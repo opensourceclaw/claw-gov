@@ -1,15 +1,10 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.governCheck = governCheck;
-exports.governTrace = governTrace;
-exports.createGovernance = createGovernance;
 // claw-gov v5.2.0 — ClawMem Bridge
-const cognitive_governance_1 = require("./cognitive_governance");
-const cognitive_governance_2 = require("./cognitive_governance");
-const models_1 = require("./models");
-function governCheck(action, context = {}) {
+import { governAction } from "./cognitive_governance.js";
+import { CognitiveGovernance } from "./cognitive_governance.js";
+import { createAction } from "./models.js";
+export function governCheck(action, context = {}) {
     try {
-        const result = (0, cognitive_governance_1.governAction)((0, models_1.createAction)(action, "modify", context));
+        const result = governAction(createAction(action, "modify", context));
         return {
             passed: result.approved,
             violations: result.violations,
@@ -26,9 +21,9 @@ function governCheck(action, context = {}) {
         };
     }
 }
-function governTrace(action) {
+export function governTrace(action) {
     try {
-        const result = (0, cognitive_governance_1.governAction)((0, models_1.createAction)(action, "modify"));
+        const result = governAction(createAction(action, "modify"));
         return {
             trace: result.metadata.layers_executed.map((l) => ({ level: l, evaluated: true })),
             steps: result.metadata.layers_executed.length,
@@ -45,6 +40,6 @@ function governTrace(action) {
     }
 }
 /** Create a full governance instance for advanced usage. */
-function createGovernance(config) {
-    return new cognitive_governance_2.CognitiveGovernance(config);
+export function createGovernance(config) {
+    return new CognitiveGovernance(config);
 }

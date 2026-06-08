@@ -9,9 +9,9 @@ import type {
   EthicalRule,
   RiskLevel,
   ValidationResult,
-} from "./models";
-import { defaultEthicsConfig } from "./config";
-import type { EthicsConfig } from "./config";
+} from "./models.js";
+import { defaultEthicsConfig } from "./config.js";
+import type { EthicsConfig } from "./config.js";
 
 // ---------------------------------------------------------------------------
 // Built-in ethical rules (deontological framework)

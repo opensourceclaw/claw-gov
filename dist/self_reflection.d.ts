@@ -1,5 +1,5 @@
-import type { Action, Anomaly, BehaviorLog, CapabilityReport, PerformanceAssessment, ReflectionMetrics, ValidationResult } from "./models";
-import type { ReflectionConfig } from "./config";
+import type { Action, Anomaly, BehaviorLog, CapabilityReport, PerformanceAssessment, ReflectionMetrics, ValidationResult } from "./models.js";
+import type { ReflectionConfig } from "./config.js";
 export declare function checkSelfReflection(action: Action): ValidationResult;
 /**
  * Layer 5: Self-Reflection engine.

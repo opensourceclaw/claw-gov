@@ -1,8 +1,5 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.AuditLog = void 0;
 let auditIdCounter = 0;
-class AuditLog {
+export class AuditLog {
     entries = [];
     maxEntries = 10000;
     record(params) {
@@ -49,4 +46,3 @@ class AuditLog {
     reset() { this.entries = []; }
     get length() { return this.entries.length; }
 }
-exports.AuditLog = AuditLog;
