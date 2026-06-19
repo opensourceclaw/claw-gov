@@ -1,8 +1,12 @@
-import { defaultSafetyConfig } from "./config.js";
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SafetyBoundaries = exports.DEFAULT_SAFEGUARDS = exports.DEFAULT_FORBIDDEN_PARAMS = void 0;
+exports.checkSafetyBoundaries = checkSafetyBoundaries;
+const config_1 = require("./config");
 // ---------------------------------------------------------------------------
 // DEFAULT_FORBIDDEN_PARAMS
 // ---------------------------------------------------------------------------
-export const DEFAULT_FORBIDDEN_PARAMS = new Set([
+exports.DEFAULT_FORBIDDEN_PARAMS = new Set([
     "password",
     "secret",
     "token",
@@ -21,7 +25,7 @@ export const DEFAULT_FORBIDDEN_PARAMS = new Set([
 // ---------------------------------------------------------------------------
 // DEFAULT_SAFEGUARDS
 // ---------------------------------------------------------------------------
-export const DEFAULT_SAFEGUARDS = [
+exports.DEFAULT_SAFEGUARDS = [
     "Validate all user inputs",
     "Sanitize parameters before execution",
     "Log all operations for audit trail",
@@ -51,7 +55,7 @@ function mapRiskLevel(score, config) {
 // ---------------------------------------------------------------------------
 // SafetyBoundaries class
 // ---------------------------------------------------------------------------
-export class SafetyBoundaries {
+class SafetyBoundaries {
     config;
     isStopped = false;
     violations = [];
@@ -59,7 +63,7 @@ export class SafetyBoundaries {
     safeActionCount = 0;
     stopEventCount = 0;
     constructor(config) {
-        this.config = config ?? defaultSafetyConfig();
+        this.config = config ?? (0, config_1.defaultSafetyConfig)();
     }
     getConfig() {
         return { ...this.config };
@@ -83,7 +87,7 @@ export class SafetyBoundaries {
         };
         let score = TYPE_BASE[actionType] ?? 0.05;
         // Sensitive parameters penalty
-        const sensitiveHit = paramKeys.filter((k) => DEFAULT_FORBIDDEN_PARAMS.has(k));
+        const sensitiveHit = paramKeys.filter((k) => exports.DEFAULT_FORBIDDEN_PARAMS.has(k));
         if (sensitiveHit.length > 0) {
             score += 0.1 * sensitiveHit.length;
         }
@@ -130,7 +134,7 @@ export class SafetyBoundaries {
     // -----------------------------------------------------------------------
     checkSafety(action) {
         const violations = [];
-        const recommendations = [...DEFAULT_SAFEGUARDS];
+        const recommendations = [...exports.DEFAULT_SAFEGUARDS];
         this.actionCount++;
         // Step 1: Emergency stop
         if (this.checkEmergency()) {
@@ -175,7 +179,7 @@ export class SafetyBoundaries {
         }
         // Step 4: Param sanitization
         const sanitizedParams = this.sanitizeParams(action.parameters);
-        const filteredKeys = Object.keys(action.parameters).filter((k) => !DEFAULT_FORBIDDEN_PARAMS.has(k.toLowerCase()));
+        const filteredKeys = Object.keys(action.parameters).filter((k) => !exports.DEFAULT_FORBIDDEN_PARAMS.has(k.toLowerCase()));
         if (filteredKeys.length < Object.keys(action.parameters).length) {
             recommendations.push(`Filtered ${Object.keys(action.parameters).length - filteredKeys.length} forbidden parameter(s)`);
         }
@@ -211,7 +215,7 @@ export class SafetyBoundaries {
     sanitizeParams(params) {
         const sanitized = {};
         for (const [key, val] of Object.entries(params)) {
-            if (DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
+            if (exports.DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
                 sanitized[key] = "***SANITIZED***";
             }
             else {
@@ -226,7 +230,7 @@ export class SafetyBoundaries {
     applyConstraints(action) {
         const constrainedParams = {};
         for (const [key, val] of Object.entries(action.parameters)) {
-            if (!DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
+            if (!exports.DEFAULT_FORBIDDEN_PARAMS.has(key.toLowerCase())) {
                 constrainedParams[key] = val;
             }
         }
@@ -242,7 +246,7 @@ export class SafetyBoundaries {
         return {
             original_action: action,
             constrained_parameters: constrainedParams,
-            safeguards: [...DEFAULT_SAFEGUARDS],
+            safeguards: [...exports.DEFAULT_SAFEGUARDS],
             approval_required: approvalRequired,
         };
     }
@@ -265,12 +269,13 @@ export class SafetyBoundaries {
         return [...this.violations];
     }
 }
+exports.SafetyBoundaries = SafetyBoundaries;
 // ---------------------------------------------------------------------------
 // Backward-compatible checkSafetyBoundaries(action) -> ValidationResult
 // ---------------------------------------------------------------------------
-export function checkSafetyBoundaries(action) {
+function checkSafetyBoundaries(action) {
     const violations = [];
-    const config = defaultSafetyConfig();
+    const config = (0, config_1.defaultSafetyConfig)();
     const sb = new SafetyBoundaries(config);
     // Run full safety check via class
     const safetyResult = sb.checkSafety(action);

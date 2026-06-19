@@ -1,5 +1,5 @@
-import type { Action, GovernanceResult, GovernanceMetrics } from "./models.js";
-import type { GovernanceConfig } from "./config.js";
+import type { Action, GovernanceResult, GovernanceMetrics } from "./models";
+import type { GovernanceConfig } from "./config";
 export declare function governAction(action: Action): GovernanceResult;
 export declare class CognitiveGovernance {
     config: GovernanceConfig;

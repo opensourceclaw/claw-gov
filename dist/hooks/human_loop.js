@@ -1,3 +1,6 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.HumanLoop = void 0;
 const HIGH_RISK_ACTIONS = [
     "deploy",
     "publish",
@@ -12,7 +15,7 @@ const CRITICAL_RISK_ACTIONS = [
     "revoke_admin",
     "transfer_ownership",
 ];
-export class HumanLoop {
+class HumanLoop {
     pending = [];
     history = [];
     idCounter = 0;
@@ -69,3 +72,4 @@ export class HumanLoop {
     }
     reset() { this.pending = []; this.history = []; }
 }
+exports.HumanLoop = HumanLoop;

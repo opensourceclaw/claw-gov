@@ -1,5 +1,9 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.RuleValidator = void 0;
+exports.parseConstitution = parseConstitution;
 /** Parse YAML-like constitution string */
-export function parseConstitution(yaml) {
+function parseConstitution(yaml) {
     const lines = yaml.split("\n").filter((l) => l.trim() && !l.trim().startsWith("#"));
     const result = { name: "unnamed", version: "1.0", rules: [] };
     let inRule = false;
@@ -37,7 +41,7 @@ export function parseConstitution(yaml) {
     }
     return result;
 }
-export class RuleValidator {
+class RuleValidator {
     validate(constitution, context) {
         const violations = [];
         const warnings = [];
@@ -78,6 +82,7 @@ export class RuleValidator {
         }
     }
 }
+exports.RuleValidator = RuleValidator;
 function hasSecret(ctx) {
     const text = JSON.stringify(ctx).toLowerCase();
     // Check for actual secret values, not just field names containing these words

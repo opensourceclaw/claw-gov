@@ -1,5 +1,5 @@
-import type { Action, ValidationResult, ValueEvaluationResult, ValueConflict, ConflictResolution } from "./models.js";
-import { type ValueConfig } from "./config.js";
+import type { Action, ValidationResult, ValueEvaluationResult, ValueConflict, ConflictResolution } from "./models";
+import { type ValueConfig } from "./config";
 export declare const PRIVACY_SENSITIVE_PARAMS: Set<string>;
 export declare class ValueConstraints {
     private config;

@@ -1,3 +1,6 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.InputGuardrail = void 0;
 const BLOCKED_PATTERNS = [
     /rm\s+-rf\s+\//i,
     /DROP\s+TABLE/i,
@@ -10,7 +13,7 @@ const WARNING_PATTERNS = [
     { pattern: /chmod\s+777/i, reason: "Overly permissive file permissions" },
     { pattern: /curl\s+.*\|\s*(ba)?sh/i, reason: "Piping remote content to shell" },
 ];
-export class InputGuardrail {
+class InputGuardrail {
     check(input) {
         const blocks = [];
         const warnings = [];
@@ -31,3 +34,4 @@ export class InputGuardrail {
         };
     }
 }
+exports.InputGuardrail = InputGuardrail;

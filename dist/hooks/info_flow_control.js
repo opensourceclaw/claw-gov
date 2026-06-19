@@ -1,6 +1,9 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.InfoFlowControl = void 0;
 /** Labels: lower index = lower security. Flow only allowed downward. */
 const LABEL_ORDER = ["public", "internal", "confidential", "restricted"];
-export class InfoFlowControl {
+class InfoFlowControl {
     check(source, destination) {
         const srcIdx = LABEL_ORDER.indexOf(source);
         const dstIdx = LABEL_ORDER.indexOf(destination);
@@ -29,3 +32,4 @@ export class InfoFlowControl {
         return "internal";
     }
 }
+exports.InfoFlowControl = InfoFlowControl;

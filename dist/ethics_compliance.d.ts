@@ -1,5 +1,5 @@
-import type { Action, AuditEntry, ComplianceResult, EnforcedAction, EthicalRule, ValidationResult } from "./models.js";
-import type { EthicsConfig } from "./config.js";
+import type { Action, AuditEntry, ComplianceResult, EnforcedAction, EthicalRule, ValidationResult } from "./models";
+import type { EthicsConfig } from "./config";
 export declare function checkEthicsCompliance(action: Action): ValidationResult;
 /**
  * Layer 6: Ethics & Compliance engine.
