@@ -1,7 +1,11 @@
+"use strict";
 // claw-gov v5.2.0 — L5: Self-Reflection
 // Ported from Python v4.7.1 full production logic
-import { createAction } from "./models.js";
-import { defaultReflectionConfig } from "./config.js";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.SelfReflection = void 0;
+exports.checkSelfReflection = checkSelfReflection;
+const models_1 = require("./models");
+const config_1 = require("./config");
 // ---------------------------------------------------------------------------
 // Default known capabilities
 // ---------------------------------------------------------------------------
@@ -15,7 +19,7 @@ const DEFAULT_CAPABILITIES = {
 // ---------------------------------------------------------------------------
 // Backward-compat standalone function (kept from v5.0.0)
 // ---------------------------------------------------------------------------
-export function checkSelfReflection(action) {
+function checkSelfReflection(action) {
     const confidence = Number(action.context?.confidence_score ?? 0.75);
     if (confidence < 0.5) {
         return {
@@ -46,14 +50,14 @@ export function checkSelfReflection(action) {
  * evaluates capability awareness, and detects anomalies in action
  * outcomes.
  */
-export class SelfReflection {
+class SelfReflection {
     config;
     _behaviours;
     _anomalies;
     _assessmentCount;
     _metrics;
     constructor(config) {
-        this.config = config ?? defaultReflectionConfig();
+        this.config = config ?? (0, config_1.defaultReflectionConfig)();
         this._behaviours = [];
         this._anomalies = [];
         this._assessmentCount = 0;
@@ -303,7 +307,7 @@ export class SelfReflection {
         };
     }
     _recordSuccessPattern(context) {
-        const action = createAction("consciousness_success_pattern", "query", context ?? null);
+        const action = (0, models_1.createAction)("consciousness_success_pattern", "query", context ?? null);
         this.monitorBehavior(action, "improving_trend_recorded", true, 0.0, { trend: "improving", ...(context ?? {}) });
         return {
             insights: ["Success pattern recorded for improving trend"],
@@ -319,3 +323,4 @@ export class SelfReflection {
         return { ...this._metrics };
     }
 }
+exports.SelfReflection = SelfReflection;

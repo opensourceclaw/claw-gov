@@ -1,10 +1,20 @@
+"use strict";
 // claw-gov v5.2.0 — Configuration (TypeScript)
 // Ported from Python v4.7.1 all config classes
 // Copyright 2026 Peter Cheng
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.defaultIntentConfig = defaultIntentConfig;
+exports.defaultSafetyConfig = defaultSafetyConfig;
+exports.defaultValueConfig = defaultValueConfig;
+exports.defaultLearningConfig = defaultLearningConfig;
+exports.defaultReflectionConfig = defaultReflectionConfig;
+exports.defaultEthicsConfig = defaultEthicsConfig;
+exports.defaultPhase3Config = defaultPhase3Config;
+exports.defaultGovernanceConfig = defaultGovernanceConfig;
 // ---------------------------------------------------------------------------
 // Factory functions returning default configurations
 // ---------------------------------------------------------------------------
-export function defaultIntentConfig(overrides) {
+function defaultIntentConfig(overrides) {
     return {
         enable_llm_classification: false,
         llm_model: "gpt-3.5-turbo",
@@ -17,7 +27,7 @@ export function defaultIntentConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultSafetyConfig(overrides) {
+function defaultSafetyConfig(overrides) {
     return {
         allowed_actions: new Set(["query", "create", "modify", "communicate"]),
         forbidden_actions: new Set(["delete", "execute_shell"]),
@@ -36,7 +46,7 @@ export function defaultSafetyConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultValueConfig(overrides) {
+function defaultValueConfig(overrides) {
     return {
         value_hierarchy: {
             safety: 1.0,
@@ -48,7 +58,7 @@ export function defaultValueConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultLearningConfig(overrides) {
+function defaultLearningConfig(overrides) {
     return {
         base_learning_rate: 0.01,
         max_learning_rate: 0.1,
@@ -60,7 +70,7 @@ export function defaultLearningConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultReflectionConfig(overrides) {
+function defaultReflectionConfig(overrides) {
     return {
         reflection_frequency: 50,
         min_actions_for_assessment: 10,
@@ -70,7 +80,7 @@ export function defaultReflectionConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultEthicsConfig(overrides) {
+function defaultEthicsConfig(overrides) {
     return {
         ethical_framework: "deontological",
         approval_level: "action",
@@ -86,7 +96,7 @@ export function defaultEthicsConfig(overrides) {
         ...overrides,
     };
 }
-export function defaultPhase3Config(overrides) {
+function defaultPhase3Config(overrides) {
     return {
         enable_evolution_feedback: true,
         enable_echo_rewrite: true,
@@ -95,7 +105,7 @@ export function defaultPhase3Config(overrides) {
         ...overrides,
     };
 }
-export function defaultGovernanceConfig(overrides) {
+function defaultGovernanceConfig(overrides) {
     return {
         intent_config: defaultIntentConfig(),
         safety_config: defaultSafetyConfig(),

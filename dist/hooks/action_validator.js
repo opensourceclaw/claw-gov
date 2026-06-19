@@ -1,6 +1,9 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ActionValidator = void 0;
 const DESTRUCTIVE_ACTIONS = ["delete", "remove", "destroy", "drop", "truncate"];
 const SENSITIVE_PATHS = ["/etc/", "/var/", "/sys/", "~/.ssh", "~/.aws"];
-export class ActionValidator {
+class ActionValidator {
     validate(action, params = {}) {
         const lower = action.toLowerCase();
         // Block destructive actions on sensitive paths
@@ -21,3 +24,4 @@ export class ActionValidator {
         return { valid: true, action };
     }
 }
+exports.ActionValidator = ActionValidator;

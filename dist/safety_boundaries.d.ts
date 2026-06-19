@@ -1,5 +1,5 @@
-import type { Action, ValidationResult, SafetyResult, ConstrainedAction, Violation, SafetyMetrics } from "./models.js";
-import type { SafetyConfig } from "./config.js";
+import type { Action, ValidationResult, SafetyResult, ConstrainedAction, Violation, SafetyMetrics } from "./models";
+import type { SafetyConfig } from "./config";
 export declare const DEFAULT_FORBIDDEN_PARAMS: Set<string>;
 export declare const DEFAULT_SAFEGUARDS: string[];
 export declare class SafetyBoundaries {

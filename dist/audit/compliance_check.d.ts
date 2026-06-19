@@ -1,5 +1,5 @@
 /** claw-gov Audit — Anomaly & Compliance */
-import type { AuditEntry } from "./audit_log.js";
+import type { AuditEntry } from "./audit_log";
 export interface AnomalyAlert {
     type: string;
     severity: "low" | "medium" | "high";
