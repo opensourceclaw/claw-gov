@@ -4,6 +4,20 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.0.0] - 2026-08-01
+
+### Added
+- **Capability Layer** — `IGovernanceCapability` for OpenClaw Runtime
+  - `evaluatePolicy(action)` — Full L1-L6 governance pipeline
+  - `checkPermission(action, params?)` — Action validation + safety check
+  - `logAudit(entries)` — Audit log recording
+  - `getMetrics()` — Governance metrics
+  - `dispose()` — Resource cleanup
+- **GovernanceCapability** class wrapping CognitiveGovernance + ActionValidator + SafetyBoundaries + AuditLog
+
+### Changed
+- All v6.3.1 public API remains backward-compatible
+
 ## [5.2.0] - 2026-06-02
 
 ### Changed
