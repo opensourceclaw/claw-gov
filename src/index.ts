@@ -1,4 +1,4 @@
-// claw-gov v5.4.0 — Public API
+// claw-gov v7.0.0 — Public API
 
 // Constitution & Audit (v5.4.0)
 export { parseConstitution, RuleValidator } from "./constitution";
@@ -110,3 +110,10 @@ export type {
   Phase3Config,
   GovernanceConfig,
 } from "./config";
+
+// v7.0.0: Capability Layer
+export { GovernanceCapability } from "./capability/index";
+export type {
+  IGovernanceCapability,
+  PermissionResult, AuditRecord, AuditResult,
+} from "./capability/index";

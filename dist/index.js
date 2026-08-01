@@ -1,7 +1,7 @@
 "use strict";
-// claw-gov v5.4.0 — Public API
+// claw-gov v7.0.0 — Public API
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.defaultPhase3Config = exports.defaultEthicsConfig = exports.defaultReflectionConfig = exports.defaultLearningConfig = exports.defaultValueConfig = exports.defaultSafetyConfig = exports.defaultIntentConfig = exports.defaultGovernanceConfig = exports.createViolation = exports.createIntent = exports.createGovernanceResult = exports.createAction = exports.EthicsCompliance = exports.checkEthicsCompliance = exports.SelfReflection = exports.checkSelfReflection = exports.LearningGovernance = exports.checkLearningGovernance = exports.SafetyBoundaries = exports.checkSafetyBoundaries = exports.ValueConstraints = exports.checkValueConstraints = exports.IntentAlignment = exports.checkIntentAlignment = exports.createGovernance = exports.governTrace = exports.governCheck = exports.CognitiveGovernance = exports.governAction = exports.HumanLoop = exports.InfoFlowControl = exports.ActionValidator = exports.InputGuardrail = exports.ComplianceChecker = exports.AnomalyDetector = exports.AuditLog = exports.RuleValidator = exports.parseConstitution = void 0;
+exports.GovernanceCapability = exports.defaultPhase3Config = exports.defaultEthicsConfig = exports.defaultReflectionConfig = exports.defaultLearningConfig = exports.defaultValueConfig = exports.defaultSafetyConfig = exports.defaultIntentConfig = exports.defaultGovernanceConfig = exports.createViolation = exports.createIntent = exports.createGovernanceResult = exports.createAction = exports.EthicsCompliance = exports.checkEthicsCompliance = exports.SelfReflection = exports.checkSelfReflection = exports.LearningGovernance = exports.checkLearningGovernance = exports.SafetyBoundaries = exports.checkSafetyBoundaries = exports.ValueConstraints = exports.checkValueConstraints = exports.IntentAlignment = exports.checkIntentAlignment = exports.createGovernance = exports.governTrace = exports.governCheck = exports.CognitiveGovernance = exports.governAction = exports.HumanLoop = exports.InfoFlowControl = exports.ActionValidator = exports.InputGuardrail = exports.ComplianceChecker = exports.AnomalyDetector = exports.AuditLog = exports.RuleValidator = exports.parseConstitution = void 0;
 // Constitution & Audit (v5.4.0)
 var constitution_1 = require("./constitution");
 Object.defineProperty(exports, "parseConstitution", { enumerable: true, get: function () { return constitution_1.parseConstitution; } });
@@ -60,3 +60,6 @@ Object.defineProperty(exports, "defaultLearningConfig", { enumerable: true, get:
 Object.defineProperty(exports, "defaultReflectionConfig", { enumerable: true, get: function () { return config_1.defaultReflectionConfig; } });
 Object.defineProperty(exports, "defaultEthicsConfig", { enumerable: true, get: function () { return config_1.defaultEthicsConfig; } });
 Object.defineProperty(exports, "defaultPhase3Config", { enumerable: true, get: function () { return config_1.defaultPhase3Config; } });
+// v7.0.0: Capability Layer
+var index_1 = require("./capability/index");
+Object.defineProperty(exports, "GovernanceCapability", { enumerable: true, get: function () { return index_1.GovernanceCapability; } });

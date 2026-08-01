@@ -16,3 +16,5 @@ export { createAction, createGovernanceResult, createIntent, createViolation, } 
 export type { Action, Intent, GovernanceResult, ValidationResult, ActionType, RiskLevel, GovernanceContext, AlignedIntent, SovereigntyCheck, ValueEvaluationResult, ValueConflict, ConflictResolution, SafetyResult, ConstrainedAction, Violation, SafetyMetrics, FeedbackRecord, LearningState, LearningAdjustment, BehaviorLog, PerformanceAssessment, CapabilityReport, Anomaly, ReflectionMetrics, EthicalRule, ComplianceResult, AuditEntry, EnforcedAction, ExecutionResult, EvolutionSignal, Trajectory, GovernanceMetrics, } from "./models";
 export { defaultGovernanceConfig, defaultIntentConfig, defaultSafetyConfig, defaultValueConfig, defaultLearningConfig, defaultReflectionConfig, defaultEthicsConfig, defaultPhase3Config, } from "./config";
 export type { IntentConfig, SafetyConfig, ValueConfig, LearningGovernanceConfig, ReflectionConfig, EthicsConfig, Phase3Config, GovernanceConfig, } from "./config";
+export { GovernanceCapability } from "./capability/index";
+export type { IGovernanceCapability, PermissionResult, AuditRecord, AuditResult, } from "./capability/index";
