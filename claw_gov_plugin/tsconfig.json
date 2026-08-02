@@ -17,7 +17,8 @@
   },
   "include": [
     "*.ts",
-    "src/**/*.ts"
+    "src/**/*.ts",
+    "../dist/**/*.d.ts"
   ],
   "exclude": [
     "node_modules",
