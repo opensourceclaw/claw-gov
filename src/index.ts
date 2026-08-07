@@ -125,3 +125,8 @@ export type { FlowStatus, StageState, GateEvent } from "./flow/visualizer";
 // v7.4.0: Automated Audit Reports
 export { ReportGenerator, ReportExporter, ReportScheduler } from "./reports";
 export type { AuditReport, ReportType, ReportParams, ReportSection, TrendAnalysis } from "./reports";
+
+// v7.5.0: Dynamic Permissions
+export { PermissionMatrix, PermissionHotReloader, PermissionEditor, ChangeAudit, EscalationManager } from "./permissions";
+export type { PermissionRule, PermissionConfig, PermissionChange, EscalationToken, PermissionView, ValidationResult as PermissionValidationResult } from "./permissions";
+export { ROLE_ALIASES, resolveRole } from "./tools/substage-enforcer/types";
