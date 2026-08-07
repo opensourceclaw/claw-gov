@@ -1,6 +1,6 @@
-/** claw-gov v7.2.0 — Enforcer Shared Types */
-
-export type AgentRole = "Friday" | "Jarvis" | "Edith" | "Peter";
+/** claw-gov v7.2.0 - Enforcer Shared Types */
+/** v7.5.0: Unified AgentRole naming (aligned with substage-enforcer/types.ts) */
+export type AgentRole = "ArchitectAgent" | "CodeAgent" | "TestAgent" | "ProductOwner" | "System";
 
 export interface EnforcementResult {
   enforced: boolean;

@@ -12,16 +12,16 @@ export interface SubStageRule {
 
 export const SUBSTAGE_RULES: SubStageRule[] = [
   // CODE Stage
-  { operation: "detailed-design",  allowedExecutor: "Jarvis", requiresGate: "plan-approval-gate" },
-  { operation: "design-review",    allowedExecutor: "Friday", requiresSubStage: "detailed-design", delegationTarget: "Friday" },
-  { operation: "implementation",   allowedExecutor: "Jarvis", requiresSubStage: "design-review" },
-  { operation: "code-review",      allowedExecutor: "Friday", requiresSubStage: "implementation", delegationTarget: "Friday" },
-  { operation: "unit-test",        allowedExecutor: "Jarvis", requiresSubStage: "code-review" },
+  { operation: "detailed-design",  allowedExecutor: "CodeAgent", requiresGate: "plan-approval-gate" },
+  { operation: "design-review",    allowedExecutor: "ArchitectAgent", requiresSubStage: "detailed-design", delegationTarget: "ArchitectAgent" },
+  { operation: "implementation",   allowedExecutor: "CodeAgent", requiresSubStage: "design-review" },
+  { operation: "code-review",      allowedExecutor: "ArchitectAgent", requiresSubStage: "implementation", delegationTarget: "ArchitectAgent" },
+  { operation: "unit-test",        allowedExecutor: "CodeAgent", requiresSubStage: "code-review" },
   // TEST Stage
-  { operation: "test-acceptance",  allowedExecutor: "Edith",  requiresGate: "build-gate", delegationTarget: "Edith" },
+  { operation: "test-acceptance",  allowedExecutor: "TestAgent",  requiresGate: "build-gate", delegationTarget: "TestAgent" },
   // RELEASE Stage
-  { operation: "git-commit",       allowedExecutor: "Friday", requiresSubStage: "test-acceptance", delegationTarget: "Friday" },
-  { operation: "release-approval", allowedExecutor: "Peter",  requiresSubStage: "git-commit", delegationTarget: "Peter" },
+  { operation: "git-commit",       allowedExecutor: "ArchitectAgent", requiresSubStage: "test-acceptance", delegationTarget: "ArchitectAgent" },
+  { operation: "release-approval", allowedExecutor: "ProductOwner",  requiresSubStage: "git-commit", delegationTarget: "ProductOwner" },
 ];
 
 export function getRule(operation: SubStageOperation): SubStageRule | undefined {

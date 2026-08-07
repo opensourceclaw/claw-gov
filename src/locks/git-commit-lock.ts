@@ -13,7 +13,7 @@ export class GitCommitLock {
     message: string;
   }): Promise<GitCommitInterceptResult> {
     // 1. Check committer is Friday
-    if (params.committer !== "Friday") {
+    if (params.committer !== "ArchitectAgent") {
       const msg = `Git commit requires Friday as committer, got ${params.committer}`;
       this.violations.push(msg);
       return {
