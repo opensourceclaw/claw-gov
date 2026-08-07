@@ -121,3 +121,7 @@ export type {
 // v7.3.0: Flow Visualization exports
 export { FlowVisualizer } from "./flow/visualizer";
 export type { FlowStatus, StageState, GateEvent } from "./flow/visualizer";
+
+// v7.4.0: Automated Audit Reports
+export { ReportGenerator, ReportExporter, ReportScheduler } from "./reports";
+export type { AuditReport, ReportType, ReportParams, ReportSection, TrendAnalysis } from "./reports";

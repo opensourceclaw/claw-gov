@@ -1,0 +1,32 @@
+{
+  "id": "claw-gov",
+  "version": "7.2.0",
+  "kind": "governance",
+  "name": "Claw Governance Module",
+  "description": "L1-L6 governance pipeline for AI agent safety - intent alignment, value constraints, security boundary, learning governance, self-reflection, ethical compliance",
+  "author": "OpenClaw Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/opensourceclaw/claw-gov"
+  },
+  "capabilities": [
+    "governance-check",
+    "intent-alignment",
+    "value-constraints",
+    "safety-boundaries",
+    "learning-governance",
+    "self-reflection",
+    "ethics-compliance",
+    "audit-log"
+  ],
+  "entry": "./openclaw_plugin/index.ts",
+  "exports": {
+    ".": "./openclaw_plugin/index.ts",
+    "./capability": "./src/capability/index.ts",
+    "./types": "./src/models.ts"
+  },
+  "activation": {
+    "onStartup": true
+  }
+}
