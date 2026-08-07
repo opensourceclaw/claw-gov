@@ -9,14 +9,14 @@ export class ReleaseStageEnforcer {
 
   async enforceReleaseApproval(input: ReleaseEnforcementInput): Promise<EnforcementResult> {
     // 1. Verify approver is Peter
-    if (input.claimedApprover !== "Peter") {
+    if (input.claimedApprover !== "ProductOwner") {
       const msg = `RELEASE Stage release-approval requires Peter as approver, got ${input.claimedApprover}`;
       this.violations.push(msg);
       return {
         enforced: true,
         allowed: false,
         actualExecutor: input.claimedApprover,
-        expectedExecutor: "Peter",
+        expectedExecutor: "ProductOwner",
         reason: msg,
         blocked: true,
       };
@@ -41,13 +41,13 @@ export class ReleaseStageEnforcer {
       const approver = approvalMatch?.[1];
 
       if (!approver || approver.toLowerCase() !== "peter") {
-        const msg = `RELEASE gate approver is "${approver ?? "unknown"}", expected "Peter"`;
+        const msg = `RELEASE gate approver is "${approver ?? "unknown"}", expected "ProductOwner"`;
         this.violations.push(msg);
         return {
           enforced: true,
           allowed: false,
           actualExecutor: (approver as AgentRole) ?? undefined,
-          expectedExecutor: "Peter",
+          expectedExecutor: "ProductOwner",
           reason: msg,
           blocked: true,
         };
@@ -78,8 +78,8 @@ export class ReleaseStageEnforcer {
     return {
       enforced: true,
       allowed: true,
-      actualExecutor: "Peter",
-      expectedExecutor: "Peter",
+      actualExecutor: "ProductOwner",
+      expectedExecutor: "ProductOwner",
       reason: "Peter verified as RELEASE Stage approver. GitHub API access locked.",
       blocked: false,
     };

@@ -1,6 +1,20 @@
-/** claw-gov v6.1.0 — SubStage Enforcer Types */
+/** claw-gov v6.1.0 - SubStage Enforcer Types */
+/** v7.5.0: Unified AgentRole naming (aligned with DevClaw v9.0.0-rc.8 taxonomy) */
+export type AgentRole = "ArchitectAgent" | "CodeAgent" | "TestAgent" | "ProductOwner" | "System";
 
-export type AgentRole = "Friday" | "Jarvis" | "Edith" | "Peter";
+/** v7.5.0: Legacy role name aliases for backward compatibility */
+export const ROLE_ALIASES: Record<string, AgentRole> = {
+  "Friday": "ArchitectAgent",
+  "Jarvis": "CodeAgent",
+  "Edith": "TestAgent",
+  "Peter": "ProductOwner",
+  "System": "System",
+};
+
+/** v7.5.0: Resolve legacy role name to unified AgentRole */
+export function resolveRole(role: string): AgentRole {
+  return ROLE_ALIASES[role] ?? (role as AgentRole);
+}
 
 export type SubStageOperation =
   // CODE Stage

@@ -8,14 +8,14 @@ export class TestStageEnforcer {
 
   async enforceTestExecutor(input: TestEnforcementInput): Promise<EnforcementResult> {
     // 1. Verify executor is Edith
-    if (input.claimedExecutor !== "Edith") {
+    if (input.claimedExecutor !== "TestAgent") {
       const msg = `TEST Stage test-acceptance requires Edith as executor, got ${input.claimedExecutor}`;
       this.violations.push(msg);
       return {
         enforced: true,
         allowed: false,
         actualExecutor: input.claimedExecutor,
-        expectedExecutor: "Edith",
+        expectedExecutor: "TestAgent",
         reason: msg,
         blocked: true,
       };
@@ -28,7 +28,7 @@ export class TestStageEnforcer {
           enforced: true,
           allowed: false,
           actualExecutor: input.claimedExecutor,
-          expectedExecutor: "Edith",
+          expectedExecutor: "TestAgent",
           reason: `TEST gate document not found: ${input.gateDocumentPath}`,
           blocked: true,
         };
@@ -39,13 +39,13 @@ export class TestStageEnforcer {
       const author = authorMatch?.[1];
 
       if (!author || author.toLowerCase() !== "edith") {
-        const msg = `TEST gate document author is "${author ?? "unknown"}", expected "Edith"`;
+        const msg = `TEST gate document author is "${author ?? "unknown"}", expected "TestAgent"`;
         this.violations.push(msg);
         return {
           enforced: true,
           allowed: false,
           actualExecutor: input.claimedExecutor,
-          expectedExecutor: "Edith",
+          expectedExecutor: "TestAgent",
           reason: msg,
           blocked: true,
         };
@@ -62,8 +62,8 @@ export class TestStageEnforcer {
     return {
       enforced: true,
       allowed: true,
-      actualExecutor: "Edith",
-      expectedExecutor: "Edith",
+      actualExecutor: "TestAgent",
+      expectedExecutor: "TestAgent",
       reason: "Edith verified as TEST Stage executor",
       blocked: false,
     };
