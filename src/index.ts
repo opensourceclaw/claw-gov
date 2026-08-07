@@ -117,3 +117,7 @@ export type {
   IGovernanceCapability,
   PermissionResult, AuditRecord, AuditResult,
 } from "./capability/index";
+
+// v7.3.0: Flow Visualization exports
+export { FlowVisualizer } from "./flow/visualizer";
+export type { FlowStatus, StageState, GateEvent } from "./flow/visualizer";
