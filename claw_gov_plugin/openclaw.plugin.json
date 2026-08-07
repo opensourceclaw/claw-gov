@@ -27,7 +27,8 @@
   "contracts": {
     "tools": [
       "govern_check",
-      "govern_trace"
+      "govern_trace",
+      "gov_flow_status"
     ]
   },
   "kind": "governance"
