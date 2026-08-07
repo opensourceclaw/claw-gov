@@ -1,1 +1,23 @@
-{"stage":"RELEASE","status":"completed","release-gate":"passed","tag":"v7.3.0"}
+{
+  "pipelineId": "pipeline-20260807-claw-gov-v73",
+  "version": "v7.3.0",
+  "project": "claw-gov",
+  "projectPath": "~/workspace/osprojects/claw-gov/",
+  "stage": "RELEASE",
+  "status": "completed",
+  "objective": "Approval Flow Visualization",
+  "priority": "P1",
+  "tag": "v7.3.0",
+  "gates": {
+    "plan-approval-gate": "passed",
+    "design-review-gate": "passed",
+    "code-review-gate": "passed",
+    "unit-test-gate": "passed",
+    "build-gate": "passed",
+    "test-gate": "passed",
+    "release-gate": "passed"
+  },
+  "naming": {
+    "taxonomy": "ArchitectAgent/CodeAgent/TestAgent/ProductOwner"
+  }
+}
