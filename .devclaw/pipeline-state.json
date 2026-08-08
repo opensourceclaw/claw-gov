@@ -1,10 +1,11 @@
 {
-  "pipelineId": "pipeline-20260807-gov740",
-  "version": "7.4.0",
+  "pipelineId": "pipeline-20260807-gov750",
+  "version": "7.5.0",
   "project": "claw-gov",
   "projectPath": "/Users/liantian/workspace/osprojects/claw-gov",
-  "currentStage": "TEST",
-  "startedAt": "2026-08-07T08:12:00.000Z",
+  "currentStage": "RELEASE",
+  "startedAt": "2026-08-07T09:32:00.000Z",
+  "completedAt": "2026-08-07T10:47:00.000Z",
   "stages": ["PLAN", "CODE", "BUILD", "TEST", "RELEASE"],
   "gates": {
     "plan-approval-gate": "passed",
@@ -12,9 +13,9 @@
     "code-review-gate": "passed",
     "unit-test-gate": "passed",
     "build-gate": "passed",
-    "test-gate": "pending",
-    "release-gate": "pending"
+    "test-gate": "passed",
+    "release-gate": "passed"
   },
-  "status": "in_progress",
-  "objective": "Automated Audit Reports"
+  "status": "completed",
+  "objective": "Dynamic Role Permissions"
 }
