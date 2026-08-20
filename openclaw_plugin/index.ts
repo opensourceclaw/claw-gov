@@ -16,7 +16,7 @@ import type {
   AuditResult,
 } from "../src/capability/index";
 import type { GitCommitInterceptResult } from "../src/locks/types";
-import type { EnforcementResult } from "../src/enforcers/types";
+import type { AgentRole, EnforcementResult } from "../src/enforcers/types";
 
 // ── Plugin Interface Types ──────────────────────────────────────────────
 
@@ -76,12 +76,12 @@ export class GovernancePlugin implements OpenClawPlugin {
     action: string
   ): Promise<PermissionResult> {
     this.ensureInit();
-    return this.capability.checkPermission(agentId, resource, action);
+    return this.capability.checkPermission(action, { agentId, resource });
   }
 
   async audit(events: AuditRecord[]): Promise<AuditResult> {
     this.ensureInit();
-    return this.capability.audit(events);
+    return this.capability.logAudit(events);
   }
 
   // ── Gate System Operations ─────────────────────────────────────────
@@ -101,23 +101,27 @@ export class GovernancePlugin implements OpenClawPlugin {
 
   async testStageEnforce(
     claimedExecutor: string,
-    gateDocumentPath: string
+    gateDocumentPath: string,
+    pipelineId = ""
   ): Promise<EnforcementResult> {
     this.ensureInit();
     return this.testStageEnforcer.enforceTestExecutor({
-      claimedExecutor,
+      claimedExecutor: claimedExecutor as AgentRole,
       gateDocumentPath,
+      pipelineId,
     });
   }
 
   async releaseStageEnforce(
     claimedApprover: string,
-    gateDocumentPath: string
+    gateDocumentPath: string,
+    pipelineId = ""
   ): Promise<EnforcementResult> {
     this.ensureInit();
     return this.releaseStageEnforcer.enforceReleaseApproval({
-      claimedApprover,
+      claimedApprover: claimedApprover as AgentRole,
       gateDocumentPath,
+      pipelineId,
     });
   }
 
@@ -132,6 +136,8 @@ export class GovernancePlugin implements OpenClawPlugin {
 
 export function register(api: any): void {
   const plugin = new GovernancePlugin();
+  // initialize is synchronous (no awaits); runs to completion on call
+  plugin.initialize(api.pluginConfig ?? {}).catch(() => {});
 
   api.registerPlugin({
     id: plugin.id,
