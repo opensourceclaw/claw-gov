@@ -1,5 +1,5 @@
 /**
- * claw-gov v7.2.0 — OpenClaw Plugin Entry Point
+ * claw-gov v7.5.0 — OpenClaw Plugin Entry Point
  *
  * Standardized OpenClaw Plugin interface for the Governance Module.
  * Wraps existing GovernanceCapability for L1-L6 governance operations.
@@ -38,7 +38,7 @@ export interface PluginConfig {
 
 export class GovernancePlugin implements OpenClawPlugin {
   readonly id = "claw-gov";
-  readonly version = "7.2.0";
+  readonly version = "7.5.0";
   readonly kind = "governance";
 
   private config: PluginConfig = {};
