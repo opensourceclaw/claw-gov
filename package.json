@@ -1,5 +1,5 @@
 {
-  "name": "claw-gov",
+  "name": "@opensourceclaw/claw-gov",
   "version": "7.5.0",
   "description": "L1-L6 Governance Pipeline for AI agents (TypeScript)",
   "main": "dist/index.js",
@@ -14,5 +14,9 @@
   },
   "dependencies": {
     "@vitest/coverage-v8": "^4.1.7"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
   }
 }
