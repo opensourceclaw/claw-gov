@@ -1,6 +1,7 @@
 /** claw-gov v6.1.0 - SubStage Enforcer Types */
 /** v7.5.0: Unified AgentRole naming (aligned with DevClaw v9.0.0-rc.8 taxonomy) */
-export type AgentRole = "ArchitectAgent" | "CodeAgent" | "TestAgent" | "ProductOwner" | "System";
+/** v7.7.0: + Releaser (devclaw ADR-008 canonical Role alignment, T43a) */
+export type AgentRole = "ArchitectAgent" | "CodeAgent" | "TestAgent" | "ProductOwner" | "Releaser" | "System";
 
 /** v7.5.0: Legacy role name aliases for backward compatibility */
 export const ROLE_ALIASES: Record<string, AgentRole> = {
@@ -8,6 +9,7 @@ export const ROLE_ALIASES: Record<string, AgentRole> = {
   "Jarvis": "CodeAgent",
   "Edith": "TestAgent",
   "Peter": "ProductOwner",
+  "Karen": "Releaser",
   "System": "System",
 };
 
