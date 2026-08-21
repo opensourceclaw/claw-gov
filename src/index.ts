@@ -130,3 +130,7 @@ export type { AuditReport, ReportType, ReportParams, ReportSection, TrendAnalysi
 export { PermissionMatrix, PermissionHotReloader, PermissionEditor, ChangeAudit, EscalationManager } from "./permissions";
 export type { PermissionRule, PermissionConfig, PermissionChange, EscalationToken, PermissionView, ValidationResult as PermissionValidationResult } from "./permissions";
 export { ROLE_ALIASES, resolveRole } from "./tools/substage-enforcer/types";
+
+// v7.6.0: enforcer/lock type exports (for devclaw stubs re-export)
+export type { AgentRole, EnforcementResult, TestEnforcementInput, ReleaseEnforcementInput } from "./enforcers/types";
+export type { GitCommitInterceptResult } from "./locks/types";
