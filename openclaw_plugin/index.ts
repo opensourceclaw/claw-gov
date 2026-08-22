@@ -38,7 +38,7 @@ export interface PluginConfig {
 
 export class GovernancePlugin implements OpenClawPlugin {
   readonly id = "claw-gov";
-  readonly version = "7.5.0";
+  readonly version = "7.7.0";
   readonly kind = "governance";
 
   private config: PluginConfig = {};
