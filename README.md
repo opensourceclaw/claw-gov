@@ -16,7 +16,7 @@
 
 ## Project Overview
 
-claw-gov is a **six-layer cognitive governance framework** for OpenClaw. It sits between an agent's intent and its actions, evaluating every decision against constitutional rules, safety boundaries, and ethical constraints before anything executes.
+claw-gov is a **six-layer cognitive governance framework** for Agent. It sits between an agent's intent and its actions, evaluating every decision against constitutional rules, safety boundaries, and ethical constraints before anything executes.
 
 ### Core Features
 
