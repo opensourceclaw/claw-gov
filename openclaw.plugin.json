@@ -5,7 +5,7 @@
   "name": "Claw Governance Module",
   "description": "L1-L6 governance pipeline for AI agent safety - intent alignment, value constraints, security boundary, learning governance, self-reflection, ethical compliance",
   "author": "OpenClaw Team",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/opensourceclaw/claw-gov"
