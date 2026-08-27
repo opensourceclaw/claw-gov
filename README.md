@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**Six-Layer Cognitive Governance for OpenClaw**
+**Six-Layer Cognitive Governance for Agent**
 
 *Keep AI Agents Safe, Aligned, and Accountable*
 
