@@ -1,14 +1,14 @@
-## [7.7.0] - 2026-08-22
-
-### Added
-
-- **pi agent adapter** (`pi_plugin/`): tools wrapped as pi `AgentTool` definitions（TypeBox schema），`package.json` exports `./pi`，`tsconfig.pi.json` 隔离类型检查。依赖 `@earendil-works/pi-agent-core >= 0.84.2`（peer），`@sinclair/typebox`。
-
 # Changelog
 
 All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+
+## [7.7.0] - 2026-08-22
+
+### Added
+
+- **pi agent adapter** (`pi_plugin/`): tools wrapped as pi `AgentTool` definitions (TypeBox schema); `package.json` exports `./pi`; `tsconfig.pi.json` isolates type checking. Depends on `@earendil-works/pi-agent-core >= 0.84.2` (peer) and `@sinclair/typebox`.
 
 ## [7.0.0] - 2026-08-01
 
