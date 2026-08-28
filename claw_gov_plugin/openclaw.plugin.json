@@ -24,12 +24,16 @@
     },
     "additionalProperties": false
   },
+  "entry": "./dist/index.js",
   "contracts": {
     "tools": [
-      "govern_check",
-      "govern_trace",
-      "gov_flow_status"
+      "gov_check_permission",
+      "gov_audit",
+      "gov_git_commit_intercept",
+      "gov_test_stage_enforce",
+      "gov_release_stage_enforce"
     ]
   },
-  "kind": "governance"
+  "kind": "governance",
+  "license": "Apache-2.0"
 }
