@@ -24,7 +24,7 @@
   },
   "exports": {
     "./pi": "./pi_plugin/index.ts",
-    ".": "dist/index.js"
+    ".": "./dist/index.js"
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2"
