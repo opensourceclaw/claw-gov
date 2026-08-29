@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-gov",
-  "version": "7.7.0",
+  "version": "7.7.1",
   "description": "L1-L6 Governance Pipeline for AI agents (TypeScript)",
   "license": "Apache-2.0",
   "main": "dist/index.js",
@@ -13,7 +13,8 @@
     "@sinclair/typebox": "^0.34.52",
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.7"
+    "vitest": "^4.1.7",
+    "openclaw": ">=2026.3.28"
   },
   "dependencies": {
     "@vitest/coverage-v8": "^4.1.7"
