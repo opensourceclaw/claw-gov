@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/openclaw-claw-gov",
-  "version": "7.7.2",
+  "version": "7.7.3",
   "description": "Claw Governance Pipeline - L1-L6 governance for OpenClaw",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
