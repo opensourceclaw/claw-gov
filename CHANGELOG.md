@@ -4,6 +4,18 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.7.3] - 2026-09-09
+
+### Security
+
+- **Dependabot sweep 30 → 0** (both locks clean, `npm audit` reports 0 vulnerabilities on root and `claw_gov_plugin/`):
+  - `openclaw` pinned to **2026.9.2** (root `devDependencies`; plugin gains the same dev pin — peer range `>=2026.3.28` unchanged). Root lock refreshed 2026.7.1 → 2026.9.2; plugin lock 2026.5.27 → 2026.9.2, collapsing the stale transitive trees (fast-uri, hono, undici, ip-address, tar, qs, brace-expansion, protobufjs, @hono/node-server).
+  - **Not 2026.9.3** (Peter-ruled 2026-09-09): 2026.9.3 raises its Node requirement to >=24.16.0 while this repo's CI and local toolchain run Node 22 — pinning it would break `npm ci` in CI. 2026.9.2 supports Node >=22.22.3.
+  - `vitest` / `@vitest/coverage-v8` → ^4.1.11 (fixes GHSA-82fw-gwwq-j7x9 via @vitest/mocker; coverage-v8 also moved out of `dependencies` into `devDependencies` where it belongs).
+  - Transitive pins via `overrides` (patched minimums): `vite ^8.0.16` (GHSA-v6wh-96g9-6wx3, GHSA-fx2h-pf6j-xcff — resolves to 8.2.2), `postcss ^8.5.23` (GHSA source-map path traversal — resolves to 8.5.28), `nanoid ^3.3.18` (GHSA-2v37-7h3g-55p8).
+- Zero source changes: `openclaw` is a dev/peer dependency; `tsc --noEmit` clean on root and plugin; full suite 243/243 unchanged.
+- Toolchain note: `npm install` in this repo currently needs `--legacy-peer-deps` (npm arborist bug triggered by vitest 4.1.11's peer set); `npm ci` is unaffected (reads the lock as-is).
+
 ## [7.7.0] - 2026-08-22
 
 ### Added
