@@ -13,11 +13,9 @@
     "@sinclair/typebox": "^0.34.52",
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.7",
-    "openclaw": ">=2026.3.28"
-  },
-  "dependencies": {
-    "@vitest/coverage-v8": "^4.1.7"
+    "vitest": "^4.1.11",
+    "@vitest/coverage-v8": "^4.1.11",
+    "openclaw": "2026.9.2"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -29,5 +27,10 @@
   },
   "peerDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2"
+  },
+  "overrides": {
+    "vite": "^8.0.16",
+    "postcss": "^8.5.23",
+    "nanoid": "^3.3.18"
   }
 }
