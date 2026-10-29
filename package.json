@@ -1,6 +1,6 @@
 {
   "name": "@opensourceclaw/claw-gov",
-  "version": "7.8.0",
+  "version": "7.8.1",
   "description": "L1-L6 Governance Pipeline for AI agents (TypeScript)",
   "license": "Apache-2.0",
   "main": "dist/index.js",

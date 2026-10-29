@@ -35,7 +35,7 @@ export class AuditLog {
     outcome?: AuditEntry["outcome"];
     since?: number;
     limit?: number;
-  }): AuditEntry[] {
+  } = {}): AuditEntry[] {
     let results = this.entries;
 
     if (filters.action) results = results.filter((e) => e.action === filters.action);
