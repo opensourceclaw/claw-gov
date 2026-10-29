@@ -36,7 +36,7 @@ export function resolveRole(role: string): AgentRole {
   if (typeof role !== "string") return role as AgentRole;
   const trimmed = role.trim();
   const lower = trimmed.toLowerCase();
-  return ROLE_ALIASES[trimmed] ?? ROLE_ALIASES[lower] ?? CANONICAL_ROLE_BY_LOWER[lower] ?? (role as AgentRole);
+  return ROLE_ALIASES[trimmed] ?? ROLE_ALIASES[lower] ?? CANONICAL_ROLE_BY_LOWER[lower] ?? (trimmed as AgentRole);
 }
 
 export type SubStageOperation =

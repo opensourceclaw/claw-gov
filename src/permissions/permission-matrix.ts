@@ -1,6 +1,6 @@
 /** claw-gov v7.5.0 — Dynamic Permission Matrix (v7.8.0: + delegation dimension) */
 import { SUBSTAGE_RULES } from "../tools/substage-enforcer/rules";
-import type { AgentRole } from "../tools/substage-enforcer/types";
+import { resolveRole, type AgentRole } from "../tools/substage-enforcer/types";
 import type { PermissionRule, PermissionConfig, PermissionView, ValidationResult } from "./types";
 import { DEFAULT_DELEGATION_RULES, canonicalAgentRole, isHardExcludedSpawnTarget, spawnTargetOf } from "./delegation-policy";
 import * as fs from "fs";
@@ -30,11 +30,14 @@ export class PermissionMatrix {
       return { allowed: false, reason: `Unknown spawn target: ${target} (default-deny)` };
     }
     const normalized = target !== null ? `spawn:${target}` : resource;
-    const match = this.rules.find(r => r.role === role && (r.resource === resource || r.resource === normalized) && r.action === action);
+    // v7.8.2 (Edith P3-1): normalize the actor face at the matrix boundary so
+    // untyped hosts passing devclaw's lowercase executors are not misblocked.
+    const actor = resolveRole(role);
+    const match = this.rules.find(r => r.role === actor && (r.resource === resource || r.resource === normalized) && r.action === action);
     if (match) return { allowed: match.allowed };
-    const wildcardMatch = this.rules.find(r => r.role === role && r.resource === "*" && r.action === action);
+    const wildcardMatch = this.rules.find(r => r.role === actor && r.resource === "*" && r.action === action);
     if (wildcardMatch) return { allowed: wildcardMatch.allowed };
-    return { allowed: false, reason: `No rule found: ${role} ${action} ${resource}` };
+    return { allowed: false, reason: `No rule found: ${actor} ${action} ${resource}` };
   }
   addRule(rule: PermissionRule): ValidationResult { if (this.rules.some(r => r.id === rule.id)) return { valid: false, errors: [`Duplicate rule: ${rule.id}`] }; this.rules.push(rule); return { valid: true, errors: [] }; }
   updateRule(id: string, changes: Partial<PermissionRule>): ValidationResult { const idx = this.rules.findIndex(r => r.id === id); if (idx < 0) return { valid: false, errors: [`Rule not found: ${id}`] }; this.rules[idx] = { ...this.rules[idx], ...changes }; return { valid: true, errors: [] }; }

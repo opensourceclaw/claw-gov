@@ -1,6 +1,6 @@
 {
   "id": "claw-gov",
-  "version": "7.8.1",
+  "version": "7.8.2",
   "kind": "governance",
   "name": "Claw Governance Module",
   "description": "L1-L6 governance pipeline for AI agent safety - intent alignment, value constraints, security boundary, learning governance, self-reflection, ethical compliance",

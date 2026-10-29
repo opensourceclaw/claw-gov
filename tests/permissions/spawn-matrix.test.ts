@@ -78,6 +78,7 @@ describe("delegation rule surface", () => {
     expect(resolveRole("karen")).toBe("Releaser");
     expect(resolveRole("ARCHITECTAGENT")).toBe("ArchitectAgent");
     expect(resolveRole("mystery")).toBe("mystery");
+    expect(resolveRole("  mystery  ")).toBe("mystery");
   });
 
   it("spawn gate accepts the devclaw lowercase face; hard exclusions still fire", () => {
@@ -96,6 +97,13 @@ describe("delegation rule surface", () => {
     const matrix = new PermissionMatrix();
     expect(matrix.checkPermission("ArchitectAgent", "spawn:jarvis", "spawn").allowed).toBe(true);
     expect(matrix.checkPermission("ArchitectAgent", "spawn:test", "spawn").allowed).toBe(true);
+    // v7.8.2 (Edith P3-1): the matrix itself normalizes the actor face.
+    expect(matrix.checkPermission("friday", "spawn:jarvis", "spawn").allowed).toBe(true);
+    expect(matrix.checkPermission("jarvis", "operation:detailed-design", "execute").allowed).toBe(true);
+    expect(matrix.checkPermission("friday", "operation:implementation", "execute")).toMatchObject({
+      allowed: false,
+      reason: expect.stringContaining("ArchitectAgent"),
+    });
   });
 });
 
