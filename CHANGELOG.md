@@ -4,6 +4,19 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.8.1] - 2026-10-29
+
+### Fixed
+
+- **Spawn-gate alias casing (Edith F1/P2)** — `resolveRole()` is now case-insensitive and accepts the lowercase executor face used by devclaw (`friday`/`jarvis`/`test`/`karen`/`peter`/`system`). Without this, the future host wiring would have rejected legitimate `friday → jarvis` delegations as unknown targets. Canonical names are case-insensitive too; hard exclusions still fire for every casing.
+- **`AuditLog.query()` without arguments (Edith F3/P3)** — the filter object now defaults to `{}` instead of throwing a TypeError.
+- Corrects Edith F2 wording: `Peter` (capitalized) hits the hard-exclusion branch; pre-fix lowercase `peter` was an unknown target. Post-fix both resolve to ProductOwner and are hard-excluded.
+
+### Notes
+
+- Existing file/tool rule evaluation is unchanged (`exportConfig().version` remains the frozen `7.5.0`).
+- Full suite 270 passed / 0 failed; `tsc --noEmit` and the plugin build are clean.
+
 ## [7.8.0] - 2026-10-28
 
 ### Added

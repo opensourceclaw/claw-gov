@@ -3,7 +3,8 @@
 /** v7.7.0: + Releaser (devclaw ADR-008 canonical Role alignment, T43a) */
 export type AgentRole = "ArchitectAgent" | "CodeAgent" | "TestAgent" | "ProductOwner" | "Releaser" | "System";
 
-/** v7.5.0: Legacy role name aliases for backward compatibility */
+/** v7.5.0: Legacy role name aliases for backward compatibility.
+ *  v7.8.1: lowercase executor aliases (devclaw SubStageRegistry face) + `test`. */
 export const ROLE_ALIASES: Record<string, AgentRole> = {
   "Friday": "ArchitectAgent",
   "Jarvis": "CodeAgent",
@@ -11,11 +12,31 @@ export const ROLE_ALIASES: Record<string, AgentRole> = {
   "Peter": "ProductOwner",
   "Karen": "Releaser",
   "System": "System",
+  friday: "ArchitectAgent",
+  jarvis: "CodeAgent",
+  edith: "TestAgent",
+  test: "TestAgent",
+  peter: "ProductOwner",
+  karen: "Releaser",
+  system: "System",
 };
 
-/** v7.5.0: Resolve legacy role name to unified AgentRole */
+const CANONICAL_ROLE_BY_LOWER: Record<string, AgentRole> = {
+  architectagent: "ArchitectAgent",
+  codeagent: "CodeAgent",
+  testagent: "TestAgent",
+  productowner: "ProductOwner",
+  releaser: "Releaser",
+  system: "System",
+};
+
+/** v7.5.0: Resolve legacy role name to unified AgentRole.
+ *  v7.8.1: case-insensitive (Friday/FRIDAY/friday; canonical names too). */
 export function resolveRole(role: string): AgentRole {
-  return ROLE_ALIASES[role] ?? (role as AgentRole);
+  if (typeof role !== "string") return role as AgentRole;
+  const trimmed = role.trim();
+  const lower = trimmed.toLowerCase();
+  return ROLE_ALIASES[trimmed] ?? ROLE_ALIASES[lower] ?? CANONICAL_ROLE_BY_LOWER[lower] ?? (role as AgentRole);
 }
 
 export type SubStageOperation =

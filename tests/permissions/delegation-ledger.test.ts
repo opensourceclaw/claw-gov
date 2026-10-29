@@ -87,4 +87,17 @@ describe("delegation ledger", () => {
     expect(ledger.query()[0].allowed).toBe(true);
     expect(first.allowed).toBe(true);
   });
+
+  it("AuditLog.query() without filters returns all entries (Edith F3)", () => {
+    audit.record({
+      action: "delegation:spawn",
+      agent: "ArchitectAgent",
+      sessionId: "s-1",
+      outcome: "success",
+      details: "{}",
+      metadata: {},
+    });
+    expect(audit.query()).toHaveLength(1);
+    expect(audit.query({ action: "delegation:spawn" })).toHaveLength(1);
+  });
 });
