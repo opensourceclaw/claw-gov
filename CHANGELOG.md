@@ -4,6 +4,19 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.8.2] - 2026-10-30
+
+### Fixed
+
+- **`PermissionMatrix.checkPermission` actor normalization (Edith P3-1)** — the matrix now resolves the actor face at its boundary, so untyped hosts passing devclaw's lowercase executors (`friday`, `jarvis`, …) are no longer misblocked; denial reasons use the canonical role.
+- **Unknown `resolveRole` values are trimmed (Edith P3-3)** — `resolveRole("  mystery  ")` now returns `"mystery"` instead of the padded string.
+
+### Notes
+
+- **Ledger value semantics (Edith P3-2)** — v7.8.1's normalization means delegation ledger `actor`/`delegationTarget` values are canonical roles; queries accept either the alias or the canonical value. The record structure and event face are unchanged.
+- No changes to hard exclusions, delegation rules, or `exportConfig().version` (frozen `7.5.0`).
+- Full suite 270 passed / 0 failed; `tsc --noEmit` and plugin build clean.
+
 ## [7.8.1] - 2026-10-29
 
 ### Fixed
