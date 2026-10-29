@@ -1,7 +1,8 @@
-/** claw-gov v7.5.0 — Dynamic Permission Matrix */
+/** claw-gov v7.5.0 — Dynamic Permission Matrix (v7.8.0: + delegation dimension) */
 import { SUBSTAGE_RULES } from "../tools/substage-enforcer/rules";
 import type { AgentRole } from "../tools/substage-enforcer/types";
 import type { PermissionRule, PermissionConfig, PermissionView, ValidationResult } from "./types";
+import { DEFAULT_DELEGATION_RULES, canonicalAgentRole, isHardExcludedSpawnTarget, spawnTargetOf } from "./delegation-policy";
 import * as fs from "fs";
 export class PermissionMatrix {
   private rules: PermissionRule[] = [];
@@ -14,9 +15,22 @@ export class PermissionMatrix {
         this.rules.push({ id: `${s.operation}-delegate`, role: s.delegationTarget, resource: `operation:${s.operation}`, action: "execute", allowed: true });
       }
     }
+    for (const rule of DEFAULT_DELEGATION_RULES) {
+      this.rules.push({ ...rule, ...(rule.conditions ? { conditions: { ...rule.conditions } } : {}) });
+    }
   }
   checkPermission(role: AgentRole, resource: string, action: string): { allowed: boolean; reason?: string } {
-    const match = this.rules.find(r => r.role === role && r.resource === resource && r.action === action);
+    const target = spawnTargetOf(resource);
+    // Hard exclusions run before every rule, including wildcards (v7.8.0).
+    if (target !== null && isHardExcludedSpawnTarget(target)) {
+      return { allowed: false, reason: `Hard-excluded spawn target: ${target} (governance policy)` };
+    }
+    // Closed whitelist: an unknown id is denied before wildcards can match.
+    if (target !== null && canonicalAgentRole(target) === null) {
+      return { allowed: false, reason: `Unknown spawn target: ${target} (default-deny)` };
+    }
+    const normalized = target !== null ? `spawn:${target}` : resource;
+    const match = this.rules.find(r => r.role === role && (r.resource === resource || r.resource === normalized) && r.action === action);
     if (match) return { allowed: match.allowed };
     const wildcardMatch = this.rules.find(r => r.role === role && r.resource === "*" && r.action === action);
     if (wildcardMatch) return { allowed: wildcardMatch.allowed };

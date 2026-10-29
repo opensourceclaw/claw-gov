@@ -134,3 +134,21 @@ export { ROLE_ALIASES, resolveRole } from "./tools/substage-enforcer/types";
 // v7.6.0: enforcer/lock type exports (for devclaw stubs re-export)
 export type { AgentRole, EnforcementResult, TestEnforcementInput, ReleaseEnforcementInput } from "./enforcers/types";
 export type { GitCommitInterceptResult } from "./locks/types";
+
+// v7.8.0: Spawn Gate (delegation dimension)
+export { evaluateSpawn, SpawnInterceptor } from "./interceptors/spawn-interceptor";
+export type { SpawnDecision, SpawnScope, SpawnScopeInput, SpawnInterceptorOptions } from "./interceptors/spawn-interceptor";
+export {
+  DelegationLedger,
+  resolveRepoIdentity,
+  AGENT_ROLES,
+  DELEGATION_ACTION,
+  DELEGATION_BOUNDARY,
+  DEFAULT_DELEGATION_RULES,
+  GOVERNANCE_HARD_EXCLUDE_SPAWN_TARGETS,
+  SPAWN_RESOURCE_PREFIX,
+  canonicalAgentRole,
+  isHardExcludedSpawnTarget,
+  spawnTargetOf,
+} from "./permissions";
+export type { DelegationRecord, DelegationRecordInput, DelegationQuery, DelegationRecordOptions, RepoIdentityResult } from "./permissions";

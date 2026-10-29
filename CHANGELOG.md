@@ -4,6 +4,21 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.8.0] - 2026-10-28
+
+### Added
+
+- **Spawn gate — actor-binding dimension** (`src/permissions/delegation-policy.ts`, `src/interceptors/spawn-interceptor.ts`): runtime spawn is governed as `spawn:<targetAgentId>` with action `spawn`. Seeded whitelist: `ArchitectAgent` → `CodeAgent` / `TestAgent`; everything else is default-deny with a reason. `evaluateSpawn(actor, target, scope)` is pure and alias-aware (Friday/Jarvis/Edith/Peter/Karen).
+- **Governance hard exclusions**: `ArchitectAgent`, `ProductOwner`, `Releaser`, `System` can never be spawn targets — checked before any rule, so neither an explicit allow nor a wildcard can override them. Unknown targets are denied before wildcards match.
+- **Delegation ledger** (`src/permissions/delegation-ledger.ts`): append-only audit store in claw-gov's own `AuditLog`, recording actor / target / granted scope / time with additive `delegationTarget` and `grantedScope` fields; query by actor, target, outcome, since, repo identity and limit.
+- **Repository identity resolver** (`src/permissions/repo-identity.ts`): resolves a linked worktree to its main worktree via `git rev-parse --git-common-dir` + `git worktree list --porcelain` (never `--show-toplevel`); unresolvable identity fails closed.
+
+### Notes
+
+- Runtime spawn only. Inbox file delivery to a named agent is the sanctioned path and deliberately bypasses this gate (no double control); the boundary is written into every seeded delegation rule.
+- Existing file/tool permission rules are untouched and regression-locked; the frozen `exportConfig().version` stays `7.5.0`.
+- The devclaw `before_tool_call` hook wiring and host-side ledger fields are a follow-up cross-repo task.
+
 ## [7.7.3] - 2026-09-09
 
 ### Security
