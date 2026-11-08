@@ -26,6 +26,15 @@
     "./capability": "./src/capability/index.ts",
     "./types": "./src/models.ts"
   },
+  "configSchema": {
+    "type": "object",
+    "properties": {
+      "enabled": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
   "activation": {
     "onStartup": true
   },
