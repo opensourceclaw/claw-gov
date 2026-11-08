@@ -7,8 +7,8 @@
 *Keep AI Agents Safe, Aligned, and Accountable*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-7.7.0-blue.svg)](https://github.com/opensourceclaw/claw-gov)
-[![CI](https://github.com/opensourceclaw/claw-gov/actions/workflows/ci.yml/badge.svg)](https://github.com/opensourceclaw/claw-gov/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/Version-7.8.2-blue.svg)](https://github.com/opensourceclaw/claw-gov/releases/tag/v7.8.2)
+[![CI](https://img.shields.io/badge/CI-ci.yml-blue.svg)](https://github.com/opensourceclaw/claw-gov/actions/workflows/ci.yml)
 
 </div>
 
@@ -25,6 +25,10 @@ claw-gov is a **six-layer cognitive governance framework** for Agent. It sits be
 | **L1-L6 Governance Pipeline** | Intent Alignment → Value Constraints → Safety Boundaries → Learning Governance → Self-Reflection → Ethics & Compliance |
 | **Rule-Based Constitution** | Enforce constitutional rules on every action with configurable conflict resolution |
 | **Risk-Aware Safety** | Classify actions by risk (low / medium / high / critical) with approval gates at high & critical levels |
+| **Governed Spawn Gate** | Runtime spawn governed as `spawn:<targetAgentId>` with actor-binding whitelist and default-deny (v7.8.0) |
+| **Delegation Ledger** | Append-only delegation audit store: actor / target / granted scope / time, queryable by actor, target, outcome, repo identity (v7.8.0) |
+| **Repository Identity Resolver** | Resolves a linked worktree to its main worktree via `git rev-parse --git-common-dir` + `git worktree list`; unresolvable identity fails closed (v7.8.0) |
+| **Actor Normalization** | Case-insensitive `resolveRole()` accepts devclaw's lowercase executor faces (`friday`/`jarvis`/…); denial reasons use canonical roles (v7.8.1–7.8.2) |
 | **Human-in-the-Loop** | Escalate ambiguous or high-risk decisions to a human via `HumanLoop` |
 | **Audit Trail** | Append-only audit log with anomaly detection and compliance checks |
 | **Plugin Native** | TypeScript OpenClaw plugin — no external services, runs in-process |
@@ -35,7 +39,8 @@ Autonomous agents act fast — too fast for a human to review each step. claw-go
 
 - **Composable**: Run the full L1-L6 pipeline, or call individual layer checks directly
 - **Policy-Driven**: Rules come from a constitutional policy engine, not hardcoded logic
-- **Transparent**: Every decision records which layers ran and why an action was approved or rejected
+- **Fail-Closed**: Spawn targets outside the whitelist and unresolvable repository identity are denied by default
+- **Transparent**: Every decision records which layers ran and why an action was approved or rejected; every governed write lands in the delegation ledger and audit trail
 - **Lightweight**: Pure TypeScript, in-process, no infrastructure required
 
 ---
@@ -55,7 +60,7 @@ Autonomous agents act fast — too fast for a human to review each step. claw-go
 
 ## What it governs
 
-claw-gov exposes its governance pipeline to OpenClaw through a set of capability tools:
+claw-gov exposes its governance pipeline to OpenClaw through a set of capability tools (`contracts.tools` in `openclaw.plugin.json`):
 
 | Tool | Purpose |
 |------|---------|
@@ -67,11 +72,101 @@ claw-gov exposes its governance pipeline to OpenClaw through a set of capability
 
 ---
 
+## Competitive Analysis
+
+We compare claw-gov against the most widely adopted agent-guardrail frameworks: **NVIDIA NeMo Guardrails**, **Guardrails AI**, and **Microsoft Presidio**.
+
+Note: these projects are primarily input/output guardrail or data-privacy layers; claw-gov is a full cognitive governance pipeline. This analysis highlights where a governance framework differs from a guardrail library.
+
+### Comprehensive Comparison
+
+| Dimension | claw-gov | NeMo Guardrails | Guardrails AI | Microsoft Presidio |
+|----------|-----------|-----------------|---------------|--------------------|
+| Primary Focus | Cognitive governance pipeline | Conversational guardrails (Colang) | Structural output validation | PII detection & redaction |
+| Governance Depth | L1-L6 six layers | Rail-based topical/Canonical flows | Per-validator, per-call | Detect-anonymize pipeline |
+| Risk Tiers | low/medium/high/critical + approval gates | Flow-level | Validator-level | Not applicable |
+| Human-in-the-Loop | Built-in `HumanLoop` escalation | Possible via custom rails | Manual | Manual |
+| Spawn / Delegation Governance | Whitelist + default-deny + ledger | Not applicable | Not applicable | Not applicable |
+| Audit | Append-only audit log + delegation ledger | Rails traces | Validation logs | Anonymization logs |
+| Runtime Integration | OpenClaw plugin (`onStartup`), pi agent adapter | Python/LLM app frameworks | Python SDK | Python SDK + containers |
+| Language | Pure TypeScript, in-process | Python | Python | Python |
+
+### Feature-by-Feature Analysis
+
+#### 1. Governance Depth
+
+| Aspect | claw-gov | Guardrail libraries |
+|--------|----------|---------------------|
+| Decision model | Six cognitive layers, each independently composable | Single-pass rails/validators |
+| Policy source | Constitutional policy engine | Rail definitions / validator configs |
+| Conflict resolution | Built-in value-conflict resolution | Not applicable |
+
+**Analysis**: Guardrail libraries excel at boundary checks on text; claw-gov governs the decision itself — intent, values, risk, learning, reflection, ethics — before an action executes.
+
+#### 2. Multi-Agent Governance
+
+| Aspect | claw-gov | Guardrail libraries |
+|--------|----------|---------------------|
+| Spawn governance | `spawn:<targetAgentId>` whitelist, default-deny | Not applicable |
+| Hard exclusions | `ArchitectAgent` / `ProductOwner` / `Releaser` / `System` can never be spawn targets | Not applicable |
+| Delegation ledger | Append-only, queryable by actor/target/outcome/repo | Not applicable |
+| Repository identity | Worktree-aware, fails closed | Not applicable |
+
+**Analysis**: Multi-agent spawn and delegation governance is unique to claw-gov in this comparison set — guardrail libraries operate on text, not on agent-to-agent trust.
+
+#### 3. Accountability
+
+| Aspect | claw-gov | Guardrail libraries |
+|--------|----------|---------------------|
+| Audit trail | Append-only + anomaly detection + compliance checks | Framework-dependent |
+| Provenance | Every governed write carries actor/action/time/source | Validator reports |
+| Escalation | `HumanLoop` for ambiguous/high-risk | Manual |
+
+**Analysis**: claw-gov treats accountability as a first-class feature rather than a side effect of logging.
+
+### When to Choose Which
+
+| Use Case | Recommended |
+|----------|-------------|
+| OpenClaw multi-agent fleets | claw-gov |
+| Conversational topical guardrails | NeMo Guardrails |
+| Structural output schema validation | Guardrails AI |
+| PII detection and redaction | Microsoft Presidio |
+| Governed release / test / commit stages | claw-gov |
+| Constitutional policy + audit + human escalation | claw-gov |
+
+### Summary
+
+Guardrail libraries and claw-gov are complementary, not competing: guardrails police **text**, claw-gov governs **decisions**. In the claw-* family, claw-gov provides the governed-write gate that claw-mem (memory), claw-ctx (context), and claw-graph (system graph) plug into.
+
+---
+
+## Milestones and Progress
+
+| Version | Date | Theme | Status |
+|---------|------|-------|--------|
+| v7.8.2 | 2026-10-30 | PermissionMatrix actor normalization + `resolveRole` trim (Edith P3 batch) | Current |
+| v7.8.1 | 2026-10-29 | Spawn-gate alias casing (case-insensitive devclaw faces) + `AuditLog.query()` fix | |
+| v7.8.0 | 2026-10-28 | Spawn gate actor-binding + delegation ledger + repository identity resolver | |
+| v7.7.3 | 2026-09-09 | Security closure (Dependabot sweep 30 → 0, dependency pins) | |
+| v7.7.0 | 2026-08-22 | pi agent adapter (`pi_plugin/`) | |
+| v7.0.0 | 2026-08-01 | Capability Layer (`IGovernanceCapability` for OpenClaw Runtime) | |
+| v5.2.0 | 2026-06-02 | Internal maintenance update | |
+| v5.1.0 | 2026-05-31 | Plugin TS native bridge (Python subprocess → direct TypeScript) + full L1-L6 pipeline | |
+| v0.1.1 | 2026-05-26 | Initial release (GovernanceGate, CognitiveGovernance core modules) | |
+
+### Upcoming
+
+- devclaw `before_tool_call` hook wiring + host-side ledger fields (cross-repo follow-up, noted in v7.8.0)
+- Continued alias coverage for spawn-gate actor resolution
+
+---
+
 ## Installation
 
 ### Prerequisites
 
-- **Node.js**: 18 or higher
+- **Node.js**: 22 or higher
 - **npm**: Latest version
 
 ### Quick Install
@@ -90,20 +185,38 @@ npm run build
 
 ### As OpenClaw Plugin
 
-add to your OpenClaw configuration:
+**The plugin entry (`openclaw.plugin.json` → `./claw_gov_plugin/index.ts`) points at the built plugin — run `npm run build` first. A bare git clone without a build cannot be loaded.**
+
+`activation.onStartup: true` makes the plugin load at gateway startup; the five governance tools in `contracts.tools` register automatically.
+
+The plugin **id** is `claw-gov` (from `openclaw.plugin.json`). The sanctioned enable path is the plugin CLI, which writes `plugins.entries.claw-gov.enabled: true` for you:
+
+```bash
+openclaw plugins install <claw-gov.tgz-or-dir> --force --accept-capabilities
+```
+
+If your config uses the exclusive `plugins.allow` list, the id to list is `claw-gov` (the manifest id — `openclaw plugins install` adds it automatically when an allow list already exists):
 
 ```json
 {
   "plugins": {
-    "allow": ["opensourceclaw-claw-gov"]
+    "allow": ["claw-gov"]
   }
 }
 ```
 
+Note: claw-gov is a **standalone (slot-less) plugin**. Slot keys (`plugins.slots.`) only exist for `memory` (claw-mem) and `contextEngine` (claw-ctx) — claw-gov is enabled by id instead, which is why its config expression differs from claw-mem's.
+
+### As Pi Agent Plugin
+
+claw-gov also ships a **pi agent** adapter (`pi_plugin/`, since v7.7.0). The governance tools are wrapped as pi agent `AgentTool` definitions with TypeBox schemas.
+
+- **Peer dependency**: `@earendil-works/pi-agent-core >= 0.84.2`.
+
 ### Verify Installation
 
 ```bash
-# Run tests
+# Run all tests (full suite: 270 tests)
 npm test
 
 # Build for production
@@ -133,6 +246,9 @@ npm run build
 |                 ▼                                           |
 |          approved / rejected + audit log                    |
 |                                                              |
+|   Spawn gate ──► whitelist / default-deny ──► ledger         |
+|   Governed writes ──► schema → permission → invariant        |
+|                       → conflict ──► audit trail             |
 +-------------------------------------------------------------+
 ```
 
@@ -182,20 +298,20 @@ const result = gov.governAction({
 ```typescript
 import { governCheck } from '@opensourceclaw/claw-gov';
 
-const outcome = governCheck('git commit -m "release v7.7.0"', { stage: 'release' });
+const outcome = governCheck('git commit -m "release v7.8.2"', { stage: 'release' });
 // => { passed: boolean, violations: string[], layers: string[], timestamp: string }
 ```
 
 ### OpenClaw Integration
 
-claw-gov registers its governance tools automatically as an OpenClaw plugin, so OpenClaw can call `gov_check_permission` and `gov_audit` at runtime.
+claw-gov registers its governance tools automatically as an OpenClaw plugin (`activation.onStartup`), so OpenClaw can call `gov_check_permission` and `gov_audit` at runtime.
 
 ---
 
 ## Testing
 
 ```bash
-# Run all tests
+# Run all tests (full suite: 270 tests)
 npm test
 ```
 
