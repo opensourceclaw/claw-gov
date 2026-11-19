@@ -4,6 +4,14 @@
   "description": "L1-L6 Governance Pipeline for AI agents (TypeScript)",
   "license": "Apache-2.0",
   "main": "dist/index.js",
+  "openclaw": {
+    "extensions": [
+      "./claw_gov_plugin/index.ts"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.3.28"
+    }
+  },
   "scripts": {
     "build": "tsc",
     "test": "vitest run"
