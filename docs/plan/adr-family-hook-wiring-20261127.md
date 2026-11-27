@@ -1,6 +1,6 @@
 # ADR-FAM-002 (Proposed) — 家族 hook 分级接线与「钩子证据」门禁
 
-**Project**: claw-* 家族 ｜ **Status**: Proposed（待 Peter 拍板）
+**Project**: claw-* 家族 ｜ **Status**: Accepted（Peter 2026-11-28 01:18「同意」：方案 ② + D1 + D2 + D3 归并 4.7；branch protection 服务端补强为 Phase C，另行）
 **Author**: Friday (CodeAgent) → 立法席 audit
 **Date**: 2026-11-27
 **关联**: `docs/governance/family-hook-wiring-audit-20261127.md`（实测基线）；
@@ -113,4 +113,4 @@ not applicable", never as "gates passed".
 
 ---
 
-**— Friday (CodeAgent) · 2026-11-28 · Status: Proposed**
+**— Friday (CodeAgent) · 2026-11-28 · Status: Accepted (Peter 2026-11-28 01:18)**
