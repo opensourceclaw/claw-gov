@@ -39,6 +39,19 @@ export function __resetForTests(): void {
 }
 
 /**
+ * OpenClaw 2026.11.5 validates every plugin tool result as MCP content blocks:
+ * `result.content` MUST be an array. A bare execute() return is dropped by the
+ * marshaller (content: undefined). Same contract as claw-mem's toToolResult().
+ */
+export function toToolResult(payload: unknown): {
+  content: Array<{ type: "text"; text: string }>;
+} {
+  return {
+    content: [{ type: "text", text: JSON.stringify(payload ?? {}) }],
+  };
+}
+
+/**
  * Registers the governance tools on the given plugin API.
  * Extracted so tests can drive registration with a mock API.
  */
@@ -52,10 +65,10 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       action: Type.String({ description: "Action to perform" }),
     }),
     async execute(_id: string, params: { agentId: string; resource: string; action: string }) {
-      return getGovernance().capability.checkPermission(params.action, {
+      return toToolResult(await getGovernance().capability.checkPermission(params.action, {
         agentId: params.agentId,
         resource: params.resource,
-      });
+      }));
     },
   });
 
@@ -66,7 +79,7 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       events: Type.Array(Type.Object({}), { description: "Audit events to record" }),
     }),
     async execute(_id: string, params: { events: Array<Record<string, unknown>> }) {
-      return getGovernance().capability.logAudit(params.events as never);
+      return toToolResult(await getGovernance().capability.logAudit(params.events as never));
     },
   });
 
@@ -79,11 +92,11 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       message: Type.String({ description: "Commit message" }),
     }),
     async execute(_id: string, params: { pipelineId: string; committer: string; message: string }) {
-      return getGovernance().gitCommitLock.interceptCommit({
+      return toToolResult(await getGovernance().gitCommitLock.interceptCommit({
         pipelineId: params.pipelineId,
         committer: params.committer as AgentRole,
         message: params.message,
-      });
+      }));
     },
   });
 
@@ -96,11 +109,11 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       gateDocumentPath: Type.String({ description: "Path to TEST gate document" }),
     }),
     async execute(_id: string, params: { pipelineId: string; claimedExecutor: string; gateDocumentPath: string }) {
-      return getGovernance().testStageEnforcer.enforceTestExecutor({
+      return toToolResult(await getGovernance().testStageEnforcer.enforceTestExecutor({
         pipelineId: params.pipelineId,
         claimedExecutor: params.claimedExecutor as AgentRole,
         gateDocumentPath: params.gateDocumentPath,
-      });
+      }));
     },
   });
 
@@ -113,11 +126,11 @@ export function registerTools(api: { registerTool(tool: Record<string, unknown>)
       gateDocumentPath: Type.String({ description: "Path to RELEASE gate document" }),
     }),
     async execute(_id: string, params: { pipelineId: string; claimedApprover: string; gateDocumentPath: string }) {
-      return getGovernance().releaseStageEnforcer.enforceReleaseApproval({
+      return toToolResult(await getGovernance().releaseStageEnforcer.enforceReleaseApproval({
         pipelineId: params.pipelineId,
         claimedApprover: params.claimedApprover as AgentRole,
         gateDocumentPath: params.gateDocumentPath,
-      });
+      }));
     },
   });
 }
