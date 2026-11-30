@@ -4,6 +4,16 @@ All notable changes to claw-gov will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
+## [7.9.0] - 2026-11-30
+
+### Added
+
+- **reload.turnHandover (#9)** — the manifest opts into OpenClaw 2026.11.5 turn handover on reload.
+
+### Fixed
+
+- **Source install: nested plugin build (#8)** — root `npm run build` now builds `claw_gov_plugin` and `postinstall` installs its dependencies, so `openclaw.extensions` resolves after a fresh clone.
+
 ## [7.8.2] - 2026-10-30
 
 ### Fixed
