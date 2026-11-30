@@ -7,7 +7,7 @@
 *Keep AI Agents Safe, Aligned, and Accountable*
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
-[![Version](https://img.shields.io/badge/Version-7.8.2-blue.svg)](https://github.com/opensourceclaw/claw-gov/releases/tag/v7.8.2)
+[![Version](https://img.shields.io/badge/Version-7.9.0-blue.svg)](https://github.com/opensourceclaw/claw-gov/releases/tag/v7.9.0)
 [![CI](https://img.shields.io/badge/CI-ci.yml-blue.svg)](https://github.com/opensourceclaw/claw-gov/actions/workflows/ci.yml)
 
 </div>
