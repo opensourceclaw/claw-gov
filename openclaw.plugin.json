@@ -46,5 +46,8 @@
       "gov_test_stage_enforce",
       "gov_release_stage_enforce"
     ]
+  },
+  "reload": {
+    "turnHandover": true
   }
 }
