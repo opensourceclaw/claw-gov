@@ -13,8 +13,9 @@
     }
   },
   "scripts": {
-    "build": "tsc",
-    "test": "vitest run"
+    "build": "tsc && npm --prefix claw_gov_plugin run build",
+    "test": "vitest run",
+    "postinstall": "npm --prefix claw_gov_plugin install --no-audit --no-fund"
   },
   "devDependencies": {
     "@earendil-works/pi-agent-core": "^0.84.2",
