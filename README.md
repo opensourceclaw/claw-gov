@@ -145,7 +145,8 @@ Guardrail libraries and claw-gov are complementary, not competing: guardrails po
 
 | Version | Date | Theme | Status |
 |---------|------|-------|--------|
-| v7.8.2 | 2026-10-30 | PermissionMatrix actor normalization + `resolveRole` trim (Edith P3 batch) | Current |
+| v7.9.0 | 2026-11-30 | reload.turnHandover (#9) | Current |
+| v7.8.2 | 2026-10-30 | PermissionMatrix actor normalization + `resolveRole` trim (Edith P3 batch) | |
 | v7.8.1 | 2026-10-29 | Spawn-gate alias casing (case-insensitive devclaw faces) + `AuditLog.query()` fix | |
 | v7.8.0 | 2026-10-28 | Spawn gate actor-binding + delegation ledger + repository identity resolver | |
 | v7.7.3 | 2026-09-09 | Security closure (Dependabot sweep 30 → 0, dependency pins) | |
