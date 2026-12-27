@@ -2,7 +2,7 @@
  * claw-gov — openclaw tool registration tests (modern registerTools interface)
  */
 import { describe, it, expect, beforeEach } from "vitest";
-import { registerTools, __resetForTests } from "../claw_gov_plugin/src/index";
+import { registerTools, __resetForTests } from "../openclaw_plugin/src/index";
 
 interface RegisteredTool {
   name: string;
