@@ -20,9 +20,9 @@
     "ethics-compliance",
     "audit-log"
   ],
-  "entry": "./claw_gov_plugin/dist/index.js",
+  "entry": "./openclaw_plugin/dist/index.js",
   "exports": {
-    ".": "./claw_gov_plugin/dist/index.js",
+    ".": "./openclaw_plugin/dist/index.js",
     "./capability": "./src/capability/index.ts",
     "./types": "./src/models.ts"
   },
