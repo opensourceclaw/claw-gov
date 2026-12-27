@@ -22,8 +22,8 @@
     "@sinclair/typebox": "^0.34.52",
     "@types/node": "^20.0.0",
     "typescript": "^5.0.0",
-    "vitest": "^4.1.11",
-    "@vitest/coverage-v8": "^4.1.11",
+    "vitest": "^4.1.12",
+    "@vitest/coverage-v8": "^4.1.12",
     "openclaw": "2026.9.2"
   },
   "publishConfig": {
@@ -38,8 +38,24 @@
     "@earendil-works/pi-agent-core": "^0.84.2"
   },
   "overrides": {
-    "vite": "^8.0.16",
+    "vite": "8.4.4",
     "postcss": "^8.5.23",
-    "nanoid": "^3.3.18"
+    "nanoid": "^3.3.18",
+    "hono": "4.13.28",
+    "protobufjs": "7.6.6",
+    "undici": "8.14.1",
+    "tar": "8.0.2",
+    "@modelcontextprotocol/sdk": "1.32.1",
+    "qs": "6.17.1",
+    "brace-expansion": "2.1.8",
+    "fast-uri": "3.1.9",
+    "domutils": "4.1.2",
+    "minimatch": "11.0.27",
+    "ip-address": "10.7.8",
+    "ws": "8.23.4",
+    "semver": "7.8.6",
+    "body-parser": "2.4.0",
+    "source-map-js": "1.2.2",
+    "zod": "4.6.7"
   }
 }
